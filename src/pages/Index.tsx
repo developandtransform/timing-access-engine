@@ -267,13 +267,34 @@ const Index = () => {
           <FadeIn>
             <div className="video-glow overflow-hidden rounded-xl">
               <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
-                <iframe
-                  className="absolute inset-0 w-full h-full rounded-xl"
-                  src="https://www.youtube.com/embed/4hn5sVNsHrc?autoplay=1&mute=1&loop=1&playlist=4hn5sVNsHrc&rel=0"
-                  title="The Connector Model"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
+                {!isVideoPlaying ? (
+                  <>
+                    <img
+                      src={videoThumbnail}
+                      alt="Video thumbnail"
+                      className="absolute inset-0 w-full h-full object-cover rounded-xl"
+                    />
+                    <button
+                      onClick={() => setIsVideoPlaying(true)}
+                      className="absolute inset-0 flex items-center justify-center z-10 group cursor-pointer"
+                      aria-label="Play video"
+                    >
+                      <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-white/10 backdrop-blur-sm border-2 border-white/30 flex items-center justify-center play-button-glow group-hover:scale-110 transition-transform duration-300">
+                        <svg className="w-8 h-8 md:w-10 md:h-10 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </div>
+                    </button>
+                  </>
+                ) : (
+                  <iframe
+                    className="absolute inset-0 w-full h-full rounded-xl"
+                    src="https://www.youtube.com/embed/4hn5sVNsHrc?autoplay=1&rel=0"
+                    title="The Connector Model"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                )}
               </div>
             </div>
           </FadeIn>
