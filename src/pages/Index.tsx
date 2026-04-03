@@ -10,6 +10,7 @@ import logoElate from '@/assets/logo-elate.png';
 import logoForplayers from '@/assets/logo-forplayers.png';
 import logoCrawfordthomas from '@/assets/logo-crawfordthomas.png';
 import logoConnectgroup from '@/assets/logo-connectgroup.png';
+import videoThumbnail from '@/assets/video-thumbnail.gif';
 
 // Scroll reveal - renders opacity-0 server-side, transitions in on client
 function FadeIn({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
