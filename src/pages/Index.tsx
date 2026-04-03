@@ -261,6 +261,25 @@ const Index = () => {
         </div>
       </section>
 
+      {/* YouTube Video Section */}
+      <section className="py-16 md:py-24 px-4 md:px-6">
+        <div className="max-w-4xl mx-auto">
+          <FadeIn>
+            <div className="video-glow overflow-hidden rounded-xl">
+              <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
+                <iframe
+                  className="absolute inset-0 w-full h-full rounded-xl"
+                  src="https://www.youtube.com/embed/4hn5sVNsHrc?autoplay=1&mute=1&loop=1&playlist=4hn5sVNsHrc&rel=0"
+                  title="The Connector Model"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
       {/* PROBLEM AGITATION -- Fix 8: H2 rewritten with search-intent copy */}
       <section className="py-16 md:py-24 px-4 md:px-6">
         <div className="max-w-7xl mx-auto">
