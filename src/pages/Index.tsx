@@ -365,7 +365,7 @@ const Index = () => {
               The Connector Model
             </div>
             <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4">
-              Referrals are great.<br />A system is better.
+              Referrals Are Luck. A Signal System Is a Strategy.
             </h2>
             <p className="text-base md:text-lg text-gray-400 max-w-2xl mx-auto">
               We operate like referrals, but backed by a rigorous data architecture. Hover over the steps to see how we bypass the noise.
