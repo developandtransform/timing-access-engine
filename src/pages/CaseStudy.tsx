@@ -328,10 +328,10 @@ const CaseStudy = () => {
           </FadeIn>
           <FadeIn delay={100}>
             <Link
-              to="/#wall-of-success-detail"
+              to="/case-studies"
               className="inline-flex items-center gap-2 text-sm text-cyan-400 hover:text-cyan-300 transition-colors group"
             >
-              View all results
+              View all case studies
               <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </FadeIn>
