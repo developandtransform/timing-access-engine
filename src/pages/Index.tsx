@@ -106,7 +106,7 @@ const Index = () => {
       <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-black/80 backdrop-blur-lg border-b border-white/10' : 'bg-transparent'}`}>
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-4 flex items-center gap-4">
           <a href="#" className="flex items-center gap-2 text-white font-bold text-base md:text-lg shrink-0">
-            <img src={logoImg} alt="Develop and Transform" className="w-8 h-8" />
+            <img src={logoImg} alt="Develop and Transform" className="w-8 h-8" width="32" height="32" loading="eager" />
             <span className="hidden sm:inline">Develop and Transform</span>
           </a>
           <div className="flex-1" />
