@@ -128,7 +128,7 @@ const CaseStudy = () => {
             to="/"
             className="flex items-center gap-2 text-white font-bold text-base md:text-lg shrink-0"
           >
-            <img src={logoImg} alt="Develop and Transform logo" className="w-8 h-8" />
+            <img src={logoImg} alt="Develop and Transform logo" className="w-8 h-8" width="32" height="32" loading="eager" />
             <span className="hidden sm:inline">Develop and Transform</span>
           </Link>
           <div className="flex-1" />
