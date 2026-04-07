@@ -1,15 +1,3 @@
-/**
- * prerender.mjs
- *
- * Runs after "vite build" and "vite build --ssr" complete.
- * For each route, it calls the server-side render() function,
- * injects the HTML into the built index.html template,
- * and writes a static index.html file for that route.
- *
- * pathToFileURL is used everywhere file paths are converted to import()
- * URLs so that Windows absolute paths (C:\...) are handled correctly.
- */
-
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -28,27 +16,139 @@ const ROUTES = [
   "/case-study/connect-group",
 ];
 
+const PAGE_META = {
+  "/": {
+    title: "Market Access Agency for Staffing Firms | Develop & Transform",
+    description:
+      "We connect staffing firms with verified decision-makers at companies under active hiring pressure. Exclusive access model. 90-Day Proof Period. Request access.",
+  },
+  "/case-study/vention": {
+    title: "Vention Manufacturing Case Study: $85K in 1 Quarter | Develop & Transform",
+    description:
+      "How Develop & Transform helped Vention access manufacturing automation decision-makers at peak readiness, generating $85K attributed revenue in one quarter.",
+  },
+  "/case-study/fabulingua": {
+    title: "FabuLingua EdTech Case Study: 5 Clients in 48 Days | Develop & Transform",
+    description:
+      "How FabuLingua secured 5 new education technology clients in 48 days by reaching curriculum decision-makers during active planning windows.",
+  },
+  "/case-study/hippocratic-ai": {
+    title: "Hippocratic AI Case Study: 2 Partnerships, $35K in 60 Days | Develop & Transform",
+    description:
+      "How Hippocratic AI reached hospital technology decision-makers at the exact moment of readiness, securing 2 new partnerships and $35K attributed in 60 days.",
+  },
+  "/case-study/helpcare-ai": {
+    title: "HelpCare AI Case Study: 3–4 Healthcare Clients Secured | Develop & Transform",
+    description:
+      "How HelpCare AI broke through healthcare procurement trust barriers to secure key clients using trust-anchored, signal-timed introductions.",
+  },
+  "/case-study/elate-staffing": {
+    title: "Elate Staffing Case Study: 22 Placements in 55 Days | Develop & Transform",
+    description:
+      "How Elate Staffing secured 22 placements in 55 days and improved lead conversion 50% by reaching UK hiring managers before competitors.",
+  },
+  "/case-study/forplayers": {
+    title: "ForPlayers Esports Case Study: 70,000 EUR in 3 Months | Develop & Transform",
+    description:
+      "How ForPlayers secured 70,000 EUR in esports sponsorship revenue by entering brand conversations during active campaign planning windows.",
+  },
+  "/case-study/crawford-thomas": {
+    title: "Crawford Thomas Case Study: 39 Placements, $100K in 1 Quarter | Develop & Transform",
+    description:
+      "How Crawford Thomas Recruiting achieved 39 manufacturing placements and $100K attributed revenue in one quarter using labor shortage signal monitoring.",
+  },
+  "/case-study/connect-group": {
+    title: "Connect Group Case Study: $105K in AI Talent Recruitment | Develop & Transform",
+    description:
+      "How Connect Group generated $105K in one quarter by entering post-funding AI hiring windows before competitors reached technical decision-makers.",
+  },
+};
+
+function buildBreadcrumbSchema(url, title) {
+  if (url === "/") return null;
+  const companyName = title.split(" Case Study")[0].split(": ")[0];
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://developandtransform.com/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Case Studies",
+        item: "https://developandtransform.com/#wall-of-success-detail",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: companyName,
+        item: `https://developandtransform.com${url}`,
+      },
+    ],
+  });
+}
+
 async function prerender() {
-  // Read the client-built index.html as the injection template
   const templatePath = path.resolve(__dirname, "dist", "index.html");
   const template = fs.readFileSync(templatePath, "utf-8");
 
-  // Use pathToFileURL so Windows drive-letter paths become valid file:// URLs
-  const serverEntryPath = path.resolve(
-    __dirname,
-    "dist",
-    "server",
-    "entry-server.js"
-  );
+  const serverEntryPath = path.resolve(__dirname, "dist", "server", "entry-server.js");
   const serverEntryUrl = pathToFileURL(serverEntryPath).href;
-
   const { render } = await import(serverEntryUrl);
+
+  const today = new Date().toISOString().split("T")[0];
 
   console.log("\n[prerender] Generating static HTML files...\n");
 
   for (const url of ROUTES) {
     const appHtml = render(url);
-    const html = template.replace("<!--app-html-->", appHtml);
+    const meta = PAGE_META[url] || PAGE_META["/"];
+    const canonicalUrl = `https://developandtransform.com${url === "/" ? "" : url}`;
+
+    let html = template.replace("<!--app-html-->", appHtml);
+
+    html = html.replace(
+      /<link rel="canonical" href=".*?" \/>/,
+      `<link rel="canonical" href="${canonicalUrl}" />`
+    );
+    html = html.replace(/<title>.*?<\/title>/, `<title>${meta.title}</title>`);
+    html = html.replace(
+      /<meta name="description" content=".*?" \/>/,
+      `<meta name="description" content="${meta.description}" />`
+    );
+    html = html.replace(
+      /<meta property="og:title" content=".*?" \/>/,
+      `<meta property="og:title" content="${meta.title}" />`
+    );
+    html = html.replace(
+      /<meta property="og:description" content=".*?" \/>/,
+      `<meta property="og:description" content="${meta.description}" />`
+    );
+    html = html.replace(
+      /<meta property="og:url" content=".*?" \/>/,
+      `<meta property="og:url" content="${canonicalUrl}" />`
+    );
+    html = html.replace(
+      /<meta name="twitter:title" content=".*?" \/>/,
+      `<meta name="twitter:title" content="${meta.title}" />`
+    );
+    html = html.replace(
+      /<meta name="twitter:description" content=".*?" \/>/,
+      `<meta name="twitter:description" content="${meta.description}" />`
+    );
+
+    const breadcrumb = buildBreadcrumbSchema(url, meta.title);
+    if (breadcrumb) {
+      html = html.replace(
+        "</head>",
+        `<script type="application/ld+json">${breadcrumb}</script>\n</head>`
+      );
+    }
 
     const outPath =
       url === "/"
@@ -59,6 +159,12 @@ async function prerender() {
     fs.writeFileSync(outPath, html, "utf-8");
     console.log(`  OK  ${url}  ->  ${path.relative(__dirname, outPath)}`);
   }
+
+  const sitemapPath = path.resolve(__dirname, "public", "sitemap.xml");
+  let sitemap = fs.readFileSync(sitemapPath, "utf-8");
+  sitemap = sitemap.replace(/<lastmod>.*?<\/lastmod>/g, `<lastmod>${today}</lastmod>`);
+  fs.writeFileSync(sitemapPath, sitemap, "utf-8");
+  console.log(`\n[prerender] sitemap.xml lastmod updated to ${today}`);
 
   console.log("\n[prerender] Done. Deploy the dist/ folder.\n");
 }
