@@ -112,9 +112,9 @@ const Index = () => {
           </a>
           <div className="flex-1" />
           <nav className="hidden md:flex items-center gap-6 text-sm">
-            <a href="#wall-of-success-detail" className="text-gray-300 hover:text-white transition-colors">
-              Wall of Success
-            </a>
+            <Link to="/case-studies" className="text-gray-300 hover:text-white transition-colors">
+              Case Studies
+            </Link>
             <a href="#how-we-work" className="text-gray-300 hover:text-white transition-colors">
               How We Work
             </a>
