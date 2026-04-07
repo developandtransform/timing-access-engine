@@ -14,7 +14,7 @@ import videoThumbnail from '@/assets/video-thumbnail.gif';
 
 // Scroll reveal - renders opacity-0 server-side, transitions in on client
 function FadeIn({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(typeof window === 'undefined');
   const domRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
