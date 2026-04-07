@@ -137,6 +137,13 @@ const Index = () => {
             Request Access
           </a>
         </div>
+        {mobileMenuOpen && (
+          <div className="md:hidden bg-black/95 border-b border-white/10 px-4 py-4 flex flex-col gap-4">
+            <a href="#wall-of-success-detail" onClick={() => setMobileMenuOpen(false)} className="text-sm text-gray-300 hover:text-white transition-colors py-1">Wall of Success</a>
+            <a href="#how-we-work" onClick={() => setMobileMenuOpen(false)} className="text-sm text-gray-300 hover:text-white transition-colors py-1">How We Work</a>
+            <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="text-sm text-gray-300 hover:text-white transition-colors py-1">FAQ</a>
+          </div>
+        )}
       </header>
 
       {/* HERO -- Fix 8: H1 rewritten with keyword-bearing copy */}
