@@ -366,7 +366,7 @@ const CaseStudy = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 mb-10 md:mb-12">
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-2">
-                <img src={logoImg} alt="Develop and Transform logo" className="w-8 h-8" />
+                <img src={logoImg} alt="Develop and Transform logo" className="w-8 h-8" width="32" height="32" loading="lazy" />
                 <span className="font-bold text-white text-base">Develop and Transform</span>
               </div>
               <p className="text-sm text-gray-500 leading-relaxed max-w-xs">
