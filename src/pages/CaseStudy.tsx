@@ -133,9 +133,9 @@ const CaseStudy = () => {
           </Link>
           <div className="flex-1" />
           <nav className="hidden md:flex items-center gap-6 text-sm">
-            <a href="/#wall-of-success-detail" className="text-gray-300 hover:text-white transition-colors">
-              Wall of Success
-            </a>
+            <Link to="/case-studies" className="text-gray-300 hover:text-white transition-colors">
+              Case Studies
+            </Link>
             <a href="/#how-we-work" className="text-gray-300 hover:text-white transition-colors">
               How We Work
             </a>
@@ -328,10 +328,10 @@ const CaseStudy = () => {
           </FadeIn>
           <FadeIn delay={100}>
             <Link
-              to="/#wall-of-success-detail"
+              to="/case-studies"
               className="inline-flex items-center gap-2 text-sm text-cyan-400 hover:text-cyan-300 transition-colors group"
             >
-              View all results
+              View all case studies
               <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </FadeIn>
@@ -376,21 +376,12 @@ const CaseStudy = () => {
             <div className="flex flex-col gap-4">
               <p className="text-sm font-semibold text-white uppercase tracking-widest">Quick Links</p>
               <div className="flex flex-col gap-3">
-                <a href="/#wall-of-success-detail" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
-                  Wall of Success
-                </a>
+                <Link to="/case-studies" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
+                  Case Studies
+                </Link>
                 <a href="/#faq" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
                   FAQs
                 </a>
-                <Link to="/case-study/elate-staffing" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
-                  Elate Staffing Case Study
-                </Link>
-                <Link to="/case-study/crawford-thomas" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
-                  Crawford Thomas Case Study
-                </Link>
-                <Link to="/case-study/connect-group" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
-                  Connect Group Case Study
-                </Link>
               </div>
             </div>
             <div className="flex flex-col gap-4">

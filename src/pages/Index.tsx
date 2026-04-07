@@ -112,9 +112,9 @@ const Index = () => {
           </a>
           <div className="flex-1" />
           <nav className="hidden md:flex items-center gap-6 text-sm">
-            <a href="#wall-of-success-detail" className="text-gray-300 hover:text-white transition-colors">
-              Wall of Success
-            </a>
+            <Link to="/case-studies" className="text-gray-300 hover:text-white transition-colors">
+              Case Studies
+            </Link>
             <a href="#how-we-work" className="text-gray-300 hover:text-white transition-colors">
               How We Work
             </a>
@@ -140,7 +140,7 @@ const Index = () => {
         </div>
         {mobileMenuOpen && (
           <div className="md:hidden bg-black/95 border-b border-white/10 px-4 py-4 flex flex-col gap-4">
-            <a href="#wall-of-success-detail" onClick={() => setMobileMenuOpen(false)} className="text-sm text-gray-300 hover:text-white transition-colors py-1">Wall of Success</a>
+            <Link to="/case-studies" onClick={() => setMobileMenuOpen(false)} className="text-sm text-gray-300 hover:text-white transition-colors py-1">Case Studies</Link>
             <a href="#how-we-work" onClick={() => setMobileMenuOpen(false)} className="text-sm text-gray-300 hover:text-white transition-colors py-1">How We Work</a>
             <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="text-sm text-gray-300 hover:text-white transition-colors py-1">FAQ</a>
           </div>
@@ -489,6 +489,13 @@ const Index = () => {
           <FadeIn className="text-center mb-12 md:mb-16">
             <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4">Proof of Architecture.</h2>
             <p className="text-base md:text-lg text-gray-400">How the Connector Model translates timing into revenue across markets.</p>
+            <Link
+              to="/case-studies"
+              className="inline-flex items-center gap-2 text-sm text-cyan-400 hover:text-cyan-300 transition-colors group mt-2"
+            >
+              View all case studies
+              <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
           </FadeIn>
 
           <div className="grid sm:grid-cols-2 gap-4 md:gap-8">
@@ -749,21 +756,12 @@ const Index = () => {
             <div className="flex flex-col gap-4">
               <p className="text-sm font-semibold text-white uppercase tracking-widest">Quick Links</p>
               <div className="flex flex-col gap-3">
-                <a href="#wall-of-success-detail" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
-                  Wall of Success
-                </a>
+                <Link to="/case-studies" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
+                  Case Studies
+                </Link>
                 <a href="#faq" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
                   FAQs
                 </a>
-                <Link to="/case-study/elate-staffing" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
-                  Elate Staffing Case Study
-                </Link>
-                <Link to="/case-study/crawford-thomas" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
-                  Crawford Thomas Case Study
-                </Link>
-                <Link to="/case-study/connect-group" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
-                  Connect Group Case Study
-                </Link>
               </div>
             </div>
 
