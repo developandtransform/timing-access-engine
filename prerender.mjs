@@ -6,6 +6,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const ROUTES = [
   "/",
+  "/case-studies",
   "/case-study/vention",
   "/case-study/fabulingua",
   "/case-study/hippocratic-ai",
@@ -21,6 +22,11 @@ const PAGE_META = {
     title: "Market Access Agency for Staffing Firms | Develop & Transform",
     description:
       "We connect staffing firms with verified decision-makers at companies under active hiring pressure. Exclusive access model. 90-Day Proof Period. Request access.",
+  },
+  "/case-studies": {
+    title: "Staffing Agency Case Studies | Develop & Transform",
+    description:
+      "Real results from staffing firms and B2B businesses that used signal-timed market access to reach hiring decision-makers. 8 markets. $360K+ revenue generated.",
   },
   "/case-study/vention": {
     title: "Vention Manufacturing Case Study: $85K in 1 Quarter | Develop & Transform",
@@ -66,6 +72,28 @@ const PAGE_META = {
 
 function buildBreadcrumbSchema(url, title) {
   if (url === "/") return null;
+
+  if (url === "/case-studies") {
+    return JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://developandtransform.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Case Studies",
+          item: "https://developandtransform.com/case-studies",
+        },
+      ],
+    });
+  }
+
   const companyName = title.split(" Case Study")[0].split(": ")[0];
   return JSON.stringify({
     "@context": "https://schema.org",
@@ -81,7 +109,7 @@ function buildBreadcrumbSchema(url, title) {
         "@type": "ListItem",
         position: 2,
         name: "Case Studies",
-        item: "https://developandtransform.com/#wall-of-success-detail",
+        item: "https://developandtransform.com/case-studies",
       },
       {
         "@type": "ListItem",

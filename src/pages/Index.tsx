@@ -489,6 +489,13 @@ const Index = () => {
           <FadeIn className="text-center mb-12 md:mb-16">
             <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4">Proof of Architecture.</h2>
             <p className="text-base md:text-lg text-gray-400">How the Connector Model translates timing into revenue across markets.</p>
+            <Link
+              to="/case-studies"
+              className="inline-flex items-center gap-2 text-sm text-cyan-400 hover:text-cyan-300 transition-colors group mt-2"
+            >
+              View all case studies
+              <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
           </FadeIn>
 
           <div className="grid sm:grid-cols-2 gap-4 md:gap-8">

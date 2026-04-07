@@ -376,21 +376,12 @@ const CaseStudy = () => {
             <div className="flex flex-col gap-4">
               <p className="text-sm font-semibold text-white uppercase tracking-widest">Quick Links</p>
               <div className="flex flex-col gap-3">
-                <a href="/#wall-of-success-detail" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
-                  Wall of Success
-                </a>
+                <Link to="/case-studies" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
+                  Case Studies
+                </Link>
                 <a href="/#faq" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
                   FAQs
                 </a>
-                <Link to="/case-study/elate-staffing" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
-                  Elate Staffing Case Study
-                </Link>
-                <Link to="/case-study/crawford-thomas" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
-                  Crawford Thomas Case Study
-                </Link>
-                <Link to="/case-study/connect-group" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
-                  Connect Group Case Study
-                </Link>
               </div>
             </div>
             <div className="flex flex-col gap-4">
