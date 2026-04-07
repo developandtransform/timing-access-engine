@@ -413,7 +413,7 @@ const CaseStudy = () => {
           </div>
           <div className="border-t border-white/10 pt-6">
             <p className="text-xs text-gray-600">
-              2026 Develop and Transform. All rights reserved.
+              © 2026 Develop and Transform. All rights reserved.
             </p>
           </div>
         </div>
