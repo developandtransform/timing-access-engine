@@ -501,7 +501,10 @@ const Index = () => {
                 >
                   <div className="flex-1">
                     <p className="text-xs uppercase tracking-widest text-cyan-400 mb-2">{study.market}</p>
-                    <h3 className="text-lg md:text-xl font-bold mb-2 md:mb-3 group-hover:text-cyan-300 transition-colors">{study.company}</h3>
+                    <h3 className="text-lg md:text-xl font-bold mb-2 md:mb-3 group-hover:text-cyan-300 transition-colors">
+                      {study.company}
+                      <span className="block text-xs font-normal text-gray-500 mt-0.5">{study.market}</span>
+                    </h3>
                     <p className="text-xs md:text-sm text-gray-400 leading-relaxed">{study.blockage}</p>
                   </div>
                   <div className="border-t border-white/10 pt-4 md:pt-6 flex items-end justify-between gap-4">
