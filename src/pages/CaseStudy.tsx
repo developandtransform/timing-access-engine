@@ -180,6 +180,9 @@ const CaseStudy = () => {
           <FadeIn delay={200}>
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-4">
               {data.company}
+              <span className="block text-2xl md:text-3xl lg:text-4xl text-gray-400 font-normal mt-3">
+                {data.market} Case Study
+              </span>
             </h1>
           </FadeIn>
 
