@@ -14,7 +14,7 @@ import videoThumbnail from '@/assets/video-thumbnail.gif';
 
 // Scroll reveal - renders opacity-0 server-side, transitions in on client
 function FadeIn({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(typeof window === 'undefined');
   const domRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -58,6 +58,7 @@ const Index = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [activeProcessStep, setActiveProcessStep] = useState(0);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -106,7 +107,7 @@ const Index = () => {
       <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-black/80 backdrop-blur-lg border-b border-white/10' : 'bg-transparent'}`}>
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-4 flex items-center gap-4">
           <a href="#" className="flex items-center gap-2 text-white font-bold text-base md:text-lg shrink-0">
-            <img src={logoImg} alt="Develop and Transform" className="w-8 h-8" />
+            <img src={logoImg} alt="Develop and Transform" className="w-8 h-8" width="32" height="32" loading="eager" />
             <span className="hidden sm:inline">Develop and Transform</span>
           </a>
           <div className="flex-1" />
@@ -121,10 +122,29 @@ const Index = () => {
               FAQ
             </a>
           </nav>
+          <button
+            className="md:hidden text-gray-400 hover:text-white transition-colors p-1"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle navigation menu"
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              {mobileMenuOpen
+                ? <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                : <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              }
+            </svg>
+          </button>
           <a href={ctaLink} target="_blank" rel="noopener noreferrer" className="text-xs md:text-sm bg-white text-black px-3 md:px-4 py-2 rounded-lg font-medium hover:bg-gray-200 transition-colors shrink-0">
             Request Access
           </a>
         </div>
+        {mobileMenuOpen && (
+          <div className="md:hidden bg-black/95 border-b border-white/10 px-4 py-4 flex flex-col gap-4">
+            <a href="#wall-of-success-detail" onClick={() => setMobileMenuOpen(false)} className="text-sm text-gray-300 hover:text-white transition-colors py-1">Wall of Success</a>
+            <a href="#how-we-work" onClick={() => setMobileMenuOpen(false)} className="text-sm text-gray-300 hover:text-white transition-colors py-1">How We Work</a>
+            <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="text-sm text-gray-300 hover:text-white transition-colors py-1">FAQ</a>
+          </div>
+        )}
       </header>
 
       {/* HERO -- Fix 8: H1 rewritten with keyword-bearing copy */}
@@ -210,7 +230,7 @@ const Index = () => {
             <div className="relative overflow-hidden">
               <div className="flex animate-marquee items-center gap-8 md:gap-16 w-max">
                 {[...logoData, ...logoData].map((logo, i) => (
-                  <img key={i} src={logo.src} alt={logo.alt} loading="lazy" className="h-12 md:h-16 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity" />
+                  <img key={i} src={logo.src} alt={logo.alt} loading="lazy" width="160" height="64" className="h-12 md:h-16 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity" />
                 ))}
               </div>
             </div>
@@ -273,8 +293,11 @@ const Index = () => {
                   <>
                     <img
                       src={videoThumbnail}
-                      alt="Video thumbnail"
+                      alt="How the Connector Model works — staffing agency market access explainer video"
                       className="absolute inset-0 w-full h-full object-cover rounded-xl"
+                      width="800"
+                      height="450"
+                      loading="lazy"
                     />
                     <button
                       onClick={() => setIsVideoPlaying(true)}
@@ -341,7 +364,7 @@ const Index = () => {
               The Connector Model
             </div>
             <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4">
-              Referrals are great.<br />A system is better.
+              Referrals Are Luck. A Signal System Is a Strategy.
             </h2>
             <p className="text-base md:text-lg text-gray-400 max-w-2xl mx-auto">
               We operate like referrals, but backed by a rigorous data architecture. Hover over the steps to see how we bypass the noise.
@@ -477,7 +500,10 @@ const Index = () => {
                 >
                   <div className="flex-1">
                     <p className="text-xs uppercase tracking-widest text-cyan-400 mb-2">{study.market}</p>
-                    <h3 className="text-lg md:text-xl font-bold mb-2 md:mb-3 group-hover:text-cyan-300 transition-colors">{study.company}</h3>
+                    <h3 className="text-lg md:text-xl font-bold mb-2 md:mb-3 group-hover:text-cyan-300 transition-colors">
+                      {study.company}
+                      <span className="block text-xs font-normal text-gray-500 mt-0.5">{study.market}</span>
+                    </h3>
                     <p className="text-xs md:text-sm text-gray-400 leading-relaxed">{study.blockage}</p>
                   </div>
                   <div className="border-t border-white/10 pt-4 md:pt-6 flex items-end justify-between gap-4">
@@ -712,7 +738,7 @@ const Index = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 mb-10 md:mb-12">
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-2">
-                <img src={logoImg} alt="Develop and Transform" className="w-8 h-8" />
+                <img src={logoImg} alt="Develop and Transform" className="w-8 h-8" width="32" height="32" loading="lazy" />
                 <span className="font-bold text-white text-base">Develop and Transform</span>
               </div>
               <p className="text-sm text-gray-500 leading-relaxed max-w-xs">
@@ -729,6 +755,15 @@ const Index = () => {
                 <a href="#faq" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
                   FAQs
                 </a>
+                <Link to="/case-study/elate-staffing" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
+                  Elate Staffing Case Study
+                </Link>
+                <Link to="/case-study/crawford-thomas" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
+                  Crawford Thomas Case Study
+                </Link>
+                <Link to="/case-study/connect-group" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
+                  Connect Group Case Study
+                </Link>
               </div>
             </div>
 
@@ -752,7 +787,7 @@ const Index = () => {
           </div>
 
           <div className="border-t border-white/10 pt-6">
-            <p className="text-xs text-gray-600">2026 Develop and Transform. All rights reserved.</p>
+            <p className="text-xs text-gray-600">© 2026 Develop and Transform. All rights reserved.</p>
           </div>
         </div>
       </footer>

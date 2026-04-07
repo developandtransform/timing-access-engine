@@ -14,7 +14,7 @@ function FadeIn({
   delay?: number;
   className?: string;
 }) {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(typeof window === 'undefined');
   const domRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -128,7 +128,7 @@ const CaseStudy = () => {
             to="/"
             className="flex items-center gap-2 text-white font-bold text-base md:text-lg shrink-0"
           >
-            <img src={logoImg} alt="Develop and Transform logo" className="w-8 h-8" />
+            <img src={logoImg} alt="Develop and Transform logo" className="w-8 h-8" width="32" height="32" loading="eager" />
             <span className="hidden sm:inline">Develop and Transform</span>
           </Link>
           <div className="flex-1" />
@@ -180,6 +180,9 @@ const CaseStudy = () => {
           <FadeIn delay={200}>
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-4">
               {data.company}
+              <span className="block text-2xl md:text-3xl lg:text-4xl text-gray-400 font-normal mt-3">
+                {data.market} Case Study
+              </span>
             </h1>
           </FadeIn>
 
@@ -363,7 +366,7 @@ const CaseStudy = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 mb-10 md:mb-12">
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-2">
-                <img src={logoImg} alt="Develop and Transform logo" className="w-8 h-8" />
+                <img src={logoImg} alt="Develop and Transform logo" className="w-8 h-8" width="32" height="32" loading="lazy" />
                 <span className="font-bold text-white text-base">Develop and Transform</span>
               </div>
               <p className="text-sm text-gray-500 leading-relaxed max-w-xs">
@@ -379,6 +382,15 @@ const CaseStudy = () => {
                 <a href="/#faq" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
                   FAQs
                 </a>
+                <Link to="/case-study/elate-staffing" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
+                  Elate Staffing Case Study
+                </Link>
+                <Link to="/case-study/crawford-thomas" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
+                  Crawford Thomas Case Study
+                </Link>
+                <Link to="/case-study/connect-group" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
+                  Connect Group Case Study
+                </Link>
               </div>
             </div>
             <div className="flex flex-col gap-4">
@@ -401,7 +413,7 @@ const CaseStudy = () => {
           </div>
           <div className="border-t border-white/10 pt-6">
             <p className="text-xs text-gray-600">
-              2026 Develop and Transform. All rights reserved.
+              © 2026 Develop and Transform. All rights reserved.
             </p>
           </div>
         </div>
