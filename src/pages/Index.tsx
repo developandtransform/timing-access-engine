@@ -58,6 +58,8 @@ const Index = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [activeProcessStep, setActiveProcessStep] = useState(0);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
