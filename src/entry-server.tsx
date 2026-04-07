@@ -22,6 +22,7 @@ export function render(url: string): string {
         <StaticRouter location={url}>
           <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/case-studies" element={<CaseStudies />} />
             <Route path="/case-study/:slug" element={<CaseStudy />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
