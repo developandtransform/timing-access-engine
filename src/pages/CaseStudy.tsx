@@ -14,7 +14,7 @@ function FadeIn({
   delay?: number;
   className?: string;
 }) {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(typeof window === 'undefined');
   const domRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
