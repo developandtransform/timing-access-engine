@@ -114,6 +114,12 @@ const CaseStudy = () => {
 
   return (
     <div className="min-h-screen bg-black text-white font-sans antialiased">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:text-black focus:px-4 focus:py-2 focus:rounded"
+      >
+        Skip to main content
+      </a>
 
       {/* HEADER */}
       <header
@@ -155,7 +161,7 @@ const CaseStudy = () => {
       </header>
 
       {/* HERO */}
-      <section className="relative pt-32 pb-16 md:pt-40 md:pb-24 px-4 md:px-6 overflow-hidden">
+      <section id="main-content" className="relative pt-32 pb-16 md:pt-40 md:pb-24 px-4 md:px-6 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-cyan-950/20 via-black to-black" />
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-cyan-500/10 rounded-full blur-[100px]" />
 
@@ -184,6 +190,11 @@ const CaseStudy = () => {
                 {data.market} Case Study
               </span>
             </h1>
+            {data.publishedDate && (
+              <time dateTime={data.publishedDate} className="text-xs text-gray-500 mt-2 block">
+                Published {new Date(data.publishedDate).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })}
+              </time>
+            )}
           </FadeIn>
 
           <FadeIn delay={300}>

@@ -102,12 +102,18 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-black text-white font-sans antialiased">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:text-black focus:px-4 focus:py-2 focus:rounded"
+      >
+        Skip to main content
+      </a>
 
-      {/* HEADER -- Fix 2: nav links are now real anchor tags */}
+      {/* HEADER */}
       <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-black/80 backdrop-blur-lg border-b border-white/10' : 'bg-transparent'}`}>
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-4 flex items-center gap-4">
-          <a href="#" className="flex items-center gap-2 text-white font-bold text-base md:text-lg shrink-0">
-            <img src={logoImg} alt="Develop and Transform" className="w-8 h-8" width="32" height="32" loading="eager" />
+          <a href="/" className="flex items-center gap-2 text-white font-bold text-base md:text-lg shrink-0">
+            <img src={logoImg} alt="Develop and Transform" className="w-8 h-8" width="32" height="32" loading="eager" fetchPriority="high" />
             <span className="hidden sm:inline">Develop and Transform</span>
           </a>
           <div className="flex-1" />
@@ -148,7 +154,7 @@ const Index = () => {
       </header>
 
       {/* HERO -- Fix 8: H1 rewritten with keyword-bearing copy */}
-      <section className="relative min-h-screen flex items-center justify-center pt-24 md:pt-20 px-4 md:px-6 overflow-hidden">
+      <section id="main-content" className="relative min-h-screen flex items-center justify-center pt-24 md:pt-20 px-4 md:px-6 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-cyan-950/20 via-black to-black" />
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-cyan-500/10 rounded-full blur-[120px]" />
 
@@ -230,7 +236,7 @@ const Index = () => {
             <div className="relative overflow-hidden">
               <div className="flex animate-marquee items-center gap-8 md:gap-16 w-max">
                 {[...logoData, ...logoData].map((logo, i) => (
-                  <img key={i} src={logo.src} alt={logo.alt} loading="lazy" width="160" height="64" className="h-12 md:h-16 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity" />
+                  <img key={i} src={logo.src} alt={logo.alt} loading={i < 4 ? "eager" : "lazy"} width="160" height="64" sizes="(max-width: 768px) 96px, 160px" className="h-12 md:h-16 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity" />
                 ))}
               </div>
             </div>
@@ -756,12 +762,14 @@ const Index = () => {
             <div className="flex flex-col gap-4">
               <p className="text-sm font-semibold text-white uppercase tracking-widest">Quick Links</p>
               <div className="flex flex-col gap-3">
-                <Link to="/case-studies" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
-                  Case Studies
-                </Link>
-                <a href="#faq" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">
-                  FAQs
-                </a>
+                <a href="#wall-of-success-detail" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">Wall of Success</a>
+                <a href="#faq" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">FAQs</a>
+                <Link to="/about" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">About</Link>
+                <Link to="/privacy-policy" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">Privacy Policy</Link>
+                <Link to="/terms" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">Terms of Service</Link>
+                <Link to="/case-study/elate-staffing" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">Elate Staffing Case Study</Link>
+                <Link to="/case-study/crawford-thomas" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">Crawford Thomas Case Study</Link>
+                <Link to="/case-study/connect-group" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">Connect Group Case Study</Link>
               </div>
             </div>
 
@@ -773,6 +781,15 @@ const Index = () => {
               >
                 tushar@developandtransform.com
               </a>
+              <a
+                href="https://www.linkedin.com/company/develop-and-transform"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-gray-400 hover:text-white transition-colors w-fit"
+              >
+                LinkedIn
+              </a>
+              <p className="text-sm text-gray-500">Remote · Serving staffing firms globally</p>
               <a
                 href={ctaLink}
                 target="_blank"

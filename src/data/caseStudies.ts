@@ -13,6 +13,7 @@ export interface CaseStudyData {
   company: string;
   market: string;
   tagline: string;
+  publishedDate: string;
   heroStats: CaseStudyStat[];
   overview: string;
   challenge: {
@@ -33,6 +34,7 @@ export const caseStudiesData: CaseStudyData[] = [
     company: 'Vention',
     market: 'Manufacturing Automation',
     tagline: 'Breaking through the decision-maker access barrier in advanced manufacturing.',
+    publishedDate: '2026-01-15',
     heroStats: [
       { value: '$85K', label: 'Attributed Revenue' },
       { value: '1 Quarter', label: 'Timeline' },
@@ -73,6 +75,7 @@ export const caseStudiesData: CaseStudyData[] = [
     company: 'FabuLingua',
     market: 'Education Technology',
     tagline: 'Accessing education decision-makers inside narrow curriculum planning windows.',
+    publishedDate: '2026-01-20',
     heroStats: [
       { value: '5', label: 'New Clients Secured' },
       { value: '48 Days', label: 'Timeline' },
@@ -113,6 +116,7 @@ export const caseStudiesData: CaseStudyData[] = [
     company: 'Hippocratic AI',
     market: 'Healthcare Technology',
     tagline: 'Reaching hospital decision-makers at the exact moment of technology readiness.',
+    publishedDate: '2026-01-28',
     heroStats: [
       { value: '2', label: 'New Partnerships' },
       { value: '$35K', label: 'Attributed Revenue' },
@@ -154,6 +158,7 @@ export const caseStudiesData: CaseStudyData[] = [
     company: 'HelpCare AI',
     market: 'Healthcare AI',
     tagline: 'Building trust-first access to healthcare organizations adopting AI solutions.',
+    publishedDate: '2026-02-05',
     heroStats: [
       { value: '3-4', label: 'Key Healthcare Clients Secured' },
     ],
@@ -193,6 +198,7 @@ export const caseStudiesData: CaseStudyData[] = [
     company: 'Elate Staffing',
     market: 'UK Recruitment',
     tagline: 'Reaching UK hiring managers at the exact moment of active recruitment need.',
+    publishedDate: '2026-02-12',
     heroStats: [
       { value: '22', label: 'Placements Made' },
       { value: '55 Days', label: 'Timeline' },
@@ -234,6 +240,7 @@ export const caseStudiesData: CaseStudyData[] = [
     company: 'ForPlayers',
     market: 'Esports',
     tagline: 'Entering esports sponsorship conversations during active campaign planning windows.',
+    publishedDate: '2026-02-20',
     heroStats: [
       { value: '70,000 EUR', label: 'Attributed Revenue' },
       { value: '3 Months', label: 'Timeline' },
@@ -274,6 +281,7 @@ export const caseStudiesData: CaseStudyData[] = [
     company: 'Crawford Thomas',
     market: 'Manufacturing Recruitment',
     tagline: 'Reaching manufacturing clients during acute labor shortage events.',
+    publishedDate: '2026-03-01',
     heroStats: [
       { value: '$100K', label: 'Attributed Revenue' },
       { value: '39', label: 'Candidate Placements' },
@@ -315,6 +323,7 @@ export const caseStudiesData: CaseStudyData[] = [
     company: 'Connect Group',
     market: 'AI Talent Recruitment',
     tagline: 'Entering AI talent conversations inside the post-funding hiring window.',
+    publishedDate: '2026-03-10',
     heroStats: [
       { value: '$105K', label: 'Attributed Revenue' },
       { value: '1 Quarter', label: 'Timeline' },
