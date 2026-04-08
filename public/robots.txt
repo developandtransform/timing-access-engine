@@ -1,4 +1,17 @@
 User-agent: *
 Allow: /
+Disallow: /dist/
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
 
 Sitemap: https://developandtransform.com/sitemap.xml

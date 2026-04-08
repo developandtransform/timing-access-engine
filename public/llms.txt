@@ -1,0 +1,29 @@
+# Develop and Transform
+> Market access agency for staffing firms. We connect staffing agencies with verified decision-makers at companies under active hiring pressure.
+
+## Site
+- Homepage: https://developandtransform.com/
+- Contact: tushar@developandtransform.com
+
+## What We Do
+We operate a signal-monitoring and introduction system for staffing firms. We track funding rounds, capacity expansions, and hiring signals, then facilitate direct introductions between staffing agencies and executive decision-makers at the exact moment of budget activation.
+
+## Services
+- Exclusive market access per vertical (no competing agencies)
+- Continuous signal monitoring
+- Strict decision-maker qualification
+- Controlled introductions to companies under active hiring pressure
+- 90-Day Proof Period guarantee
+
+## Case Studies
+- https://developandtransform.com/case-study/vention/ — Manufacturing Automation, $85K attributed in 1 quarter
+- https://developandtransform.com/case-study/fabulingua/ — EdTech, 5 clients in 48 days
+- https://developandtransform.com/case-study/hippocratic-ai/ — Healthcare Technology, $35K in 60 days
+- https://developandtransform.com/case-study/helpcare-ai/ — Healthcare AI, 3–4 key clients secured
+- https://developandtransform.com/case-study/elate-staffing/ — UK Recruitment, 22 placements in 55 days
+- https://developandtransform.com/case-study/forplayers/ — Esports, 70,000 EUR in 3 months
+- https://developandtransform.com/case-study/crawford-thomas/ — Manufacturing Recruitment, 39 placements in 1 quarter
+- https://developandtransform.com/case-study/connect-group/ — AI Talent Recruitment, $105K attributed
+
+## Sitemap
+https://developandtransform.com/sitemap.xml

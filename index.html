@@ -5,30 +5,31 @@
     <meta name="robots" content="index, follow" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="preload" as="image" href="/favicon.png" fetchpriority="high" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500&display=swap" />
 
-    <!-- Fix 5: Google Fonts moved to head with preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500&display=swap">
 
-    <!-- Fix 3: Keyword-bearing title and updated meta description -->
-    <title>Develop and Transform | Market Access Agency for Staffing Firms</title>
-    <meta name="description" content="Develop and Transform connects staffing firms with verified decision-makers at companies under active hiring pressure. 90-Day Proof Period. Request access." />
+    <title>Market Access for Staffing Firms | Develop and Transform</title>
+    <meta name="description" content="We connect staffing firms with decision-makers under active hiring pressure. Exclusive access model. 90-Day Proof Period included." />
     <meta name="author" content="Develop and Transform" />
 
     <link rel="canonical" href="https://developandtransform.com/" />
-    <meta property="og:title" content="Develop and Transform | Market Access Agency for Staffing Firms" />
-    <meta property="og:description" content="Develop and Transform connects staffing firms with verified decision-makers at companies under active hiring pressure. 90-Day Proof Period. Request access." />
+    <meta property="og:title" content="Market Access for Staffing Firms | Develop and Transform" />
+    <meta property="og:description" content="We connect staffing firms with decision-makers under active hiring pressure. Exclusive access model. 90-Day Proof Period included." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://developandtransform.com/" />
-    <meta property="og:image" content="https://developandtransform.com/favicon.png" />
+    <meta property="og:image" content="https://developandtransform.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Develop and Transform | Market Access Agency for Staffing Firms" />
-    <meta name="twitter:description" content="Develop and Transform connects staffing firms with verified decision-makers at companies under active hiring pressure. 90-Day Proof Period. Request access." />
-    <meta name="twitter:image" content="https://developandtransform.com/favicon.png" />
+    <meta name="twitter:title" content="Market Access for Staffing Firms | Develop and Transform" />
+    <meta name="twitter:description" content="We connect staffing firms with decision-makers under active hiring pressure. Exclusive access model. 90-Day Proof Period included." />
+    <meta name="twitter:image" content="https://developandtransform.com/og-image.png" />
 
-    <!-- Fix 7: Organization Schema -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -38,6 +39,11 @@
       "logo": "https://developandtransform.com/favicon.png",
       "description": "Market access agency for staffing firms. We connect staffing firms with verified decision-makers at companies under active hiring pressure.",
       "foundingDate": "2025",
+      "areaServed": "Worldwide",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "GB"
+      },
       "sameAs": [
         "https://www.linkedin.com/company/develop-and-transform"
       ],
@@ -49,7 +55,6 @@
     }
     </script>
 
-    <!-- Fix 7: FAQPage Schema for rich SERP results -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -141,7 +146,6 @@
   </head>
 
   <body>
-    <!-- app-html is replaced with server-rendered React markup -->
     <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

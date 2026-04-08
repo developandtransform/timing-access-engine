@@ -2,62 +2,56 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://developandtransform.com/</loc>
-    <lastmod>2026-04-02</lastmod>
+    <lastmod>2026-04-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://developandtransform.com/case-studies</loc>
+    <loc>https://developandtransform.com/case-study/vention/</loc>
     <lastmod>2026-04-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://developandtransform.com/case-study/vention</loc>
-    <lastmod>2026-04-02</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://developandtransform.com/case-study/fabulingua</loc>
-    <lastmod>2026-04-02</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://developandtransform.com/case-study/fabulingua/</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://developandtransform.com/case-study/hippocratic-ai</loc>
-    <lastmod>2026-04-02</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://developandtransform.com/case-study/hippocratic-ai/</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://developandtransform.com/case-study/helpcare-ai</loc>
-    <lastmod>2026-04-02</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://developandtransform.com/case-study/helpcare-ai/</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://developandtransform.com/case-study/elate-staffing</loc>
-    <lastmod>2026-04-02</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://developandtransform.com/case-study/elate-staffing/</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://developandtransform.com/case-study/forplayers</loc>
-    <lastmod>2026-04-02</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://developandtransform.com/case-study/forplayers/</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://developandtransform.com/case-study/crawford-thomas</loc>
-    <lastmod>2026-04-02</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://developandtransform.com/case-study/crawford-thomas/</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://developandtransform.com/case-study/connect-group</loc>
-    <lastmod>2026-04-02</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://developandtransform.com/case-study/connect-group/</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 </urlset>
