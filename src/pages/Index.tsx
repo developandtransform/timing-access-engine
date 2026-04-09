@@ -237,6 +237,22 @@ const Index = () => {
         </div>
       </section>
 
+      {/* TRUST SIGNALS BAR */}
+      <section className="py-8 md:py-10 px-4 md:px-6 border-b border-white/5">
+        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center">
+          {[
+            { value: "8+", label: "Staffing Agencies Served" },
+            { value: "90-Day", label: "Proof Period Guarantee" },
+            { value: "\u00A30", label: "Risk if Targets Not Met" },
+            { value: "1 Agency", label: "Per Niche - Exclusive Access" },
+          ].map((t, i) => (
+            <div key={i} className="flex flex-col items-center">
+              <p className="text-xl md:text-2xl font-bold text-white">{t.value}</p>
+              <p className="text-xs text-gray-500 uppercase tracking-widest mt-1">{t.label}</p>
+            </div>
+          ))}
+        </div>
+
       {/* TRACK RECORD */}
       <section className="py-20 md:py-32 px-4 md:px-6 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-black via-cyan-950/10 to-black" />
@@ -290,14 +306,17 @@ const Index = () => {
               <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
                 {!isVideoPlaying ? (
                   <>
-                    <img
-                      src={videoThumbnail}
-                      alt="How the Connector Model works — staffing agency market access explainer video"
+                    <video
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
                       className="absolute inset-0 w-full h-full object-cover rounded-xl"
                       width="800"
                       height="450"
-                      loading="lazy"
-                    />
+                    >
+                      <source src={videoThumbnail} type="image/gif" />
+                    </video>
                     <button
                       onClick={() => setIsVideoPlaying(true)}
                       className="absolute inset-0 flex items-center justify-center z-10 group cursor-pointer"
