@@ -229,7 +229,7 @@ const Index = () => {
             <div className="relative overflow-hidden">
               <div className="flex animate-marquee items-center gap-8 md:gap-16 w-max">
                 {[...logoData, ...logoData].map((logo, i) => (
-                  <img key={i} src={logo.src} alt={logo.alt} loading={i < 4 ? "eager" : "lazy"} width="160" height="64" sizes="(max-width: 768px) 96px, 160px" className="h-12 md:h-16 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity" />
+                  <img key={i} src={logo.src} alt={logo.alt} loading={i < 4 ? "eager" : "lazy"} decoding="async" width="160" height="64" sizes="(max-width: 768px) 96px, 160px" className="h-12 md:h-16 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity" />
                 ))}
               </div>
             </div>
