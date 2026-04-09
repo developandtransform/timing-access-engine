@@ -775,6 +775,7 @@ const Index = () => {
             <div className="flex flex-col gap-4">
               <p className="text-sm font-semibold text-white uppercase tracking-widest">Quick Links</p>
               <div className="flex flex-col gap-3">
+                <a href="mailto:tushar@developandtransform.com" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">Contact Us</a>
                 <a href="#wall-of-success-detail" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">Wall of Success</a>
                 <a href="#faq" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">FAQs</a>
                 <Link to="/about" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">About</Link>
@@ -814,6 +815,19 @@ const Index = () => {
             </div>
           </div>
 
+          <div className="flex flex-wrap items-center gap-3 mb-4">
+            <span className="text-xs text-gray-600">Share:</span>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.developandtransform.com" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-500 hover:text-cyan-400 transition-colors">
+              LinkedIn
+            </a>
+            <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.developandtransform.com&text=Market%20access%20for%20staffing%20firms" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-500 hover:text-cyan-400 transition-colors">
+              X
+            </a>
+          </div>
+          <p className="text-xs text-gray-600 mb-4">
+            Editorial Policy: All case studies represent verified client engagements. Statistics reflect results attributed to Develop and Transform introductions. Content is authored and reviewed by{' '}
+            <a href="/about" className="text-gray-500 hover:text-white transition-colors">Tushar Srivastava, Founder</a>.
+          </p>
           <div className="border-t border-white/10 pt-6">
             <p className="text-xs text-gray-600">© 2026 Develop and Transform. All rights reserved.</p>
           </div>
