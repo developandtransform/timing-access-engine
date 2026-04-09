@@ -14,6 +14,16 @@ export interface CaseStudyData {
   market: string;
   tagline: string;
   publishedDate: string;
+  author: {
+    name: string;
+    title: string;
+    credentials: string;
+  };
+  keyMetrics: {
+    metric: string;
+    value: string;
+    context: string;
+  }[];
   heroStats: CaseStudyStat[];
   overview: string;
   challenge: {
@@ -28,6 +38,12 @@ export interface CaseStudyData {
   };
 }
 
+const defaultAuthor = {
+  name: "Tushar Srivastava",
+  title: "Founder, Develop and Transform",
+  credentials: "B2B market access strategist focused on staffing industry signal intelligence and decision-maker access."
+};
+
 export const caseStudiesData: CaseStudyData[] = [
   {
     slug: 'vention',
@@ -35,6 +51,11 @@ export const caseStudiesData: CaseStudyData[] = [
     market: 'Manufacturing Automation',
     tagline: 'Breaking through the decision-maker access barrier in advanced manufacturing.',
     publishedDate: '2026-01-15',
+    author: defaultAuthor,
+    keyMetrics: [
+      { metric: "Revenue Attributed", value: "~$85,000", context: "Achieved within a single quarter" },
+      { metric: "Timeline", value: "1 Quarter", context: "From first signal-triggered introduction to attribution" },
+    ],
     heroStats: [
       { value: '$85K', label: 'Attributed Revenue' },
       { value: '1 Quarter', label: 'Timeline' },
@@ -76,6 +97,11 @@ export const caseStudiesData: CaseStudyData[] = [
     market: 'Education Technology',
     tagline: 'Accessing education decision-makers inside narrow curriculum planning windows.',
     publishedDate: '2026-01-20',
+    author: defaultAuthor,
+    keyMetrics: [
+      { metric: "New Clients Secured", value: "5 clients", context: "Within 48 days of engagement start" },
+      { metric: "Time to Results", value: "48 days", context: "From onboarding to 5th client secured" },
+    ],
     heroStats: [
       { value: '5', label: 'New Clients Secured' },
       { value: '48 Days', label: 'Timeline' },
@@ -117,6 +143,12 @@ export const caseStudiesData: CaseStudyData[] = [
     market: 'Healthcare Technology',
     tagline: 'Reaching hospital decision-makers at the exact moment of technology readiness.',
     publishedDate: '2026-01-28',
+    author: defaultAuthor,
+    keyMetrics: [
+      { metric: "Revenue Attributed", value: "~$35,000", context: "Achieved within 60 days" },
+      { metric: "New Partnerships", value: "2 secured", context: "Healthcare technology decision-maker partnerships" },
+      { metric: "Timeline", value: "60 days", context: "From first introduction to attribution" },
+    ],
     heroStats: [
       { value: '2', label: 'New Partnerships' },
       { value: '$35K', label: 'Attributed Revenue' },
@@ -159,6 +191,10 @@ export const caseStudiesData: CaseStudyData[] = [
     market: 'Healthcare AI',
     tagline: 'Building trust-first access to healthcare organizations adopting AI solutions.',
     publishedDate: '2026-02-05',
+    author: defaultAuthor,
+    keyMetrics: [
+      { metric: "Key Clients Secured", value: "3-4 clients", context: "Healthcare AI organisations with verified purchase authority" },
+    ],
     heroStats: [
       { value: '3-4', label: 'Key Healthcare Clients Secured' },
     ],
@@ -199,6 +235,11 @@ export const caseStudiesData: CaseStudyData[] = [
     market: 'UK Recruitment',
     tagline: 'Reaching UK hiring managers at the exact moment of active recruitment need.',
     publishedDate: '2026-02-12',
+    author: defaultAuthor,
+    keyMetrics: [
+      { metric: "Placements Made", value: "22 placements", context: "Completed within 55 days of engagement" },
+      { metric: "Timeline", value: "55 days", context: "From engagement start to 22nd placement" },
+    ],
     heroStats: [
       { value: '22', label: 'Placements Made' },
       { value: '55 Days', label: 'Timeline' },
@@ -241,6 +282,11 @@ export const caseStudiesData: CaseStudyData[] = [
     market: 'Esports',
     tagline: 'Entering esports sponsorship conversations during active campaign planning windows.',
     publishedDate: '2026-02-20',
+    author: defaultAuthor,
+    keyMetrics: [
+      { metric: "Revenue Attributed", value: "\u20AC70,000", context: "Secured within three months" },
+      { metric: "Timeline", value: "3 months", context: "From first introduction to revenue attribution" },
+    ],
     heroStats: [
       { value: '70,000 EUR', label: 'Attributed Revenue' },
       { value: '3 Months', label: 'Timeline' },
@@ -282,6 +328,11 @@ export const caseStudiesData: CaseStudyData[] = [
     market: 'Manufacturing Recruitment',
     tagline: 'Reaching manufacturing clients during acute labor shortage events.',
     publishedDate: '2026-03-01',
+    author: defaultAuthor,
+    keyMetrics: [
+      { metric: "Placements Made", value: "39 placements", context: "Delivered within one quarter" },
+      { metric: "Timeline", value: "1 Quarter", context: "Full quarter engagement" },
+    ],
     heroStats: [
       { value: '$100K', label: 'Attributed Revenue' },
       { value: '39', label: 'Candidate Placements' },
@@ -324,6 +375,10 @@ export const caseStudiesData: CaseStudyData[] = [
     market: 'AI Talent Recruitment',
     tagline: 'Entering AI talent conversations inside the post-funding hiring window.',
     publishedDate: '2026-03-10',
+    author: defaultAuthor,
+    keyMetrics: [
+      { metric: "Revenue Attributed", value: "~$105,000", context: "AI talent recruitment deals" },
+    ],
     heroStats: [
       { value: '$105K', label: 'Attributed Revenue' },
       { value: '1 Quarter', label: 'Timeline' },

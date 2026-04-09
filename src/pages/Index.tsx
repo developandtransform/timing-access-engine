@@ -192,14 +192,7 @@ const Index = () => {
                     className="absolute -inset-2 bg-gradient-to-r from-cyan-500 to-blue-500 blur-2xl opacity-25 rounded-full"
                   />
                   <span className="relative text-shimmer text-3xl md:text-5xl lg:text-6xl">
-                    Access Active Hiring
-                  </span>
-                </span>
-              </span>
-              <span className="block">
-                <span className="relative inline-block">
-                  <span className="relative text-shimmer text-3xl md:text-5xl lg:text-6xl">
-                    Committees.
+                    Access Active Hiring Committees.
                   </span>
                 </span>
               </span>
@@ -236,11 +229,28 @@ const Index = () => {
             <div className="relative overflow-hidden">
               <div className="flex animate-marquee items-center gap-8 md:gap-16 w-max">
                 {[...logoData, ...logoData].map((logo, i) => (
-                  <img key={i} src={logo.src} alt={logo.alt} loading={i < 4 ? "eager" : "lazy"} width="160" height="64" sizes="(max-width: 768px) 96px, 160px" className="h-12 md:h-16 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity" />
+                  <img key={i} src={logo.src} alt={logo.alt} loading={i < 4 ? "eager" : "lazy"} decoding="async" width="160" height="64" sizes="(max-width: 768px) 96px, 160px" className="h-12 md:h-16 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity" />
                 ))}
               </div>
             </div>
           </FadeIn>
+        </div>
+      </section>
+
+      {/* TRUST SIGNALS BAR */}
+      <section className="py-8 md:py-10 px-4 md:px-6 border-b border-white/5">
+        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center">
+          {[
+            { value: "8+", label: "Staffing Agencies Served" },
+            { value: "90-Day", label: "Proof Period Guarantee" },
+            { value: "\u00A30", label: "Risk if Targets Not Met" },
+            { value: "1 Agency", label: "Per Niche - Exclusive Access" },
+          ].map((t, i) => (
+            <div key={i} className="flex flex-col items-center">
+              <p className="text-xl md:text-2xl font-bold text-white">{t.value}</p>
+              <p className="text-xs text-gray-500 uppercase tracking-widest mt-1">{t.label}</p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -297,14 +307,17 @@ const Index = () => {
               <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
                 {!isVideoPlaying ? (
                   <>
-                    <img
-                      src={videoThumbnail}
-                      alt="How the Connector Model works — staffing agency market access explainer video"
+                    <video
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
                       className="absolute inset-0 w-full h-full object-cover rounded-xl"
                       width="800"
                       height="450"
-                      loading="lazy"
-                    />
+                    >
+                      <source src={videoThumbnail} type="image/gif" />
+                    </video>
                     <button
                       onClick={() => setIsVideoPlaying(true)}
                       className="absolute inset-0 flex items-center justify-center z-10 group cursor-pointer"
@@ -762,6 +775,7 @@ const Index = () => {
             <div className="flex flex-col gap-4">
               <p className="text-sm font-semibold text-white uppercase tracking-widest">Quick Links</p>
               <div className="flex flex-col gap-3">
+                <a href="mailto:tushar@developandtransform.com" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">Contact Us</a>
                 <a href="#wall-of-success-detail" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">Wall of Success</a>
                 <a href="#faq" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">FAQs</a>
                 <Link to="/about" className="text-sm text-gray-400 hover:text-white transition-colors w-fit">About</Link>
@@ -801,6 +815,19 @@ const Index = () => {
             </div>
           </div>
 
+          <div className="flex flex-wrap items-center gap-3 mb-4">
+            <span className="text-xs text-gray-600">Share:</span>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.developandtransform.com" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-500 hover:text-cyan-400 transition-colors">
+              LinkedIn
+            </a>
+            <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.developandtransform.com&text=Market%20access%20for%20staffing%20firms" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-500 hover:text-cyan-400 transition-colors">
+              X
+            </a>
+          </div>
+          <p className="text-xs text-gray-600 mb-4">
+            Editorial Policy: All case studies represent verified client engagements. Statistics reflect results attributed to Develop and Transform introductions. Content is authored and reviewed by{' '}
+            <a href="/about" className="text-gray-500 hover:text-white transition-colors">Tushar Srivastava, Founder</a>.
+          </p>
           <div className="border-t border-white/10 pt-6">
             <p className="text-xs text-gray-600">© 2026 Develop and Transform. All rights reserved.</p>
           </div>

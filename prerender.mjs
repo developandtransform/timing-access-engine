@@ -82,13 +82,13 @@ function buildBreadcrumbSchema(url, title) {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://developandtransform.com/",
+          item: "https://www.developandtransform.com/",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Case Studies",
-          item: "https://developandtransform.com/case-studies",
+          item: "https://www.developandtransform.com/case-studies",
         },
       ],
     });
@@ -103,19 +103,19 @@ function buildBreadcrumbSchema(url, title) {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://developandtransform.com/",
+        item: "https://www.developandtransform.com/",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Case Studies",
-        item: "https://developandtransform.com/case-studies",
+        item: "https://www.developandtransform.com/case-studies",
       },
       {
         "@type": "ListItem",
         position: 3,
         name: companyName,
-        item: `https://developandtransform.com${url}`,
+        item: `https://www.developandtransform.com${url}`,
       },
     ],
   });
@@ -136,7 +136,7 @@ async function prerender() {
   for (const url of ROUTES) {
     const appHtml = render(url);
     const meta = PAGE_META[url] || PAGE_META["/"];
-    const canonicalUrl = `https://developandtransform.com${url === "/" ? "/" : url.endsWith("/") ? url : url + "/"}`;
+    const canonicalUrl = `https://www.developandtransform.com${url === "/" ? "/" : url.endsWith("/") ? url : url + "/"}`;
 
     let html = template.replace("<!--app-html-->", appHtml);
 
