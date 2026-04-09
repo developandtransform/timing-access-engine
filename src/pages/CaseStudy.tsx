@@ -110,6 +110,66 @@ const CaseStudy = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Dynamic JSON-LD schemas
+  useEffect(() => {
+    if (!data) return;
+    document.querySelectorAll('[data-cs-schema]').forEach(el => el.remove());
+
+    const articleScript = document.createElement('script');
+    articleScript.type = 'application/ld+json';
+    articleScript.setAttribute('data-cs-schema', 'article');
+    articleScript.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": `${data.company} Case Study - ${data.market}`,
+      "description": data.tagline,
+      "datePublished": data.publishedDate,
+      "dateModified": data.publishedDate,
+      "author": {
+        "@type": "Person",
+        "name": "Tushar Srivastava",
+        "jobTitle": "Founder, Develop and Transform",
+        "url": "https://www.developandtransform.com/about",
+        "sameAs": [
+          "https://www.linkedin.com/in/b2bTushar",
+          "https://twitter.com/b2bTushar"
+        ]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Develop and Transform",
+        "url": "https://www.developandtransform.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.developandtransform.com/favicon.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": `https://www.developandtransform.com/case-study/${data.slug}/`
+      }
+    });
+    document.head.appendChild(articleScript);
+
+    const breadcrumbScript = document.createElement('script');
+    breadcrumbScript.type = 'application/ld+json';
+    breadcrumbScript.setAttribute('data-cs-schema', 'breadcrumb');
+    breadcrumbScript.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.developandtransform.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Case Studies", "item": "https://www.developandtransform.com/case-studies" },
+        { "@type": "ListItem", "position": 3, "name": `${data.company} Case Study`, "item": `https://www.developandtransform.com/case-study/${data.slug}/` }
+      ]
+    });
+    document.head.appendChild(breadcrumbScript);
+
+    return () => {
+      document.querySelectorAll('[data-cs-schema]').forEach(el => el.remove());
+    };
+  }, [data]);
+
   if (!data) return null;
 
   return (
@@ -195,10 +255,22 @@ const CaseStudy = () => {
                 Published {new Date(data.publishedDate).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })}
               </time>
             )}
+            {data.author && (
+              <div className="flex items-start gap-3 mt-4">
+                <div className="w-10 h-10 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-sm font-bold shrink-0">
+                  TS
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-white">{data.author.name}</p>
+                  <p className="text-xs text-gray-500">{data.author.title}</p>
+                  <p className="text-xs text-gray-600 mt-0.5">{data.author.credentials}</p>
+                </div>
+              </div>
+            )}
           </FadeIn>
 
           <FadeIn delay={300}>
-            <p className="text-lg md:text-xl text-gray-400 max-w-2xl mb-10">
+            <p className="text-lg md:text-xl text-gray-400 max-w-2xl mb-10 mt-6">
               {data.tagline}
             </p>
           </FadeIn>
@@ -328,6 +400,35 @@ const CaseStudy = () => {
               </p>
             </div>
           </FadeIn>
+
+          {/* KEY METRICS TABLE */}
+          {data.keyMetrics && data.keyMetrics.length > 0 && (
+            <FadeIn delay={300}>
+              <div className="mt-10">
+                <h3 className="text-lg font-semibold mb-4">Key Results</h3>
+                <div className="overflow-x-auto rounded-xl border border-white/10">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="border-b border-white/10 bg-white/[0.03]">
+                        <th className="text-left px-4 py-3 text-gray-400 font-medium">Metric</th>
+                        <th className="text-left px-4 py-3 text-gray-400 font-medium">Result</th>
+                        <th className="text-left px-4 py-3 text-gray-400 font-medium">Context</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {data.keyMetrics.map((m, i) => (
+                        <tr key={i} className="border-b border-white/5 last:border-0">
+                          <td className="px-4 py-3 text-gray-300">{m.metric}</td>
+                          <td className="px-4 py-3 text-green-400 font-semibold">{m.value}</td>
+                          <td className="px-4 py-3 text-gray-500">{m.context}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </FadeIn>
+          )}
         </div>
       </section>
 

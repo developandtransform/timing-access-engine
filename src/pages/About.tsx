@@ -10,6 +10,40 @@ const About = () => {
     return () => { document.title = 'Market Access for Staffing Firms | Develop and Transform'; };
   }, []);
 
+  useEffect(() => {
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.setAttribute('data-about-schema', 'person');
+    script.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Tushar Srivastava",
+      "jobTitle": "Founder",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Develop and Transform",
+        "url": "https://www.developandtransform.com"
+      },
+      "url": "https://www.developandtransform.com/about",
+      "sameAs": [
+        "https://www.linkedin.com/in/b2bTushar",
+        "https://twitter.com/b2bTushar",
+        "https://www.youtube.com/@b2bTushar"
+      ],
+      "knowsAbout": [
+        "B2B Market Access",
+        "Staffing Industry",
+        "Signal Intelligence",
+        "Hiring Decision-Maker Access",
+        "EdTech Recruitment",
+        "Healthcare AI Staffing",
+        "Manufacturing Recruitment"
+      ]
+    });
+    document.head.appendChild(script);
+    return () => { document.querySelectorAll('[data-about-schema]').forEach(el => el.remove()); };
+  }, []);
+
   return (
     <div className="min-h-screen bg-black text-white font-sans antialiased">
       <a
@@ -44,12 +78,12 @@ const About = () => {
               We are a market access agency. We do not sell leads, run cold email campaigns, or generate volume for the sake of activity. Instead, we operate a signal-monitoring and introduction infrastructure that connects staffing firms directly with verified decision-makers at companies under real, active hiring pressure.
             </p>
             <p>
-              Our methodology — the Connector Model — is built on three pillars:
+              Our methodology - the Connector Model - is built on three pillars:
             </p>
             <ul className="space-y-3 pl-4">
-              <li className="flex gap-2"><span className="text-cyan-500 shrink-0">1.</span><span><strong className="text-white">Continuous Signal Monitoring</strong> — We track funding rounds, capacity expansions, team scaling announcements, and operational pressure indicators to identify companies before they begin actively searching for staffing partners.</span></li>
-              <li className="flex gap-2"><span className="text-cyan-500 shrink-0">2.</span><span><strong className="text-white">Strict Decision-Maker Qualification</strong> — Every contact is verified for executive authority, budget availability, and a historical track record of engaging external agencies.</span></li>
-              <li className="flex gap-2"><span className="text-cyan-500 shrink-0">3.</span><span><strong className="text-white">Timed Introductions</strong> — We facilitate introductions at the exact moment when urgency and authority align inside a target organisation, positioning your agency as the timely partner rather than another cold recruiter.</span></li>
+              <li className="flex gap-2"><span className="text-cyan-500 shrink-0">1.</span><span><strong className="text-white">Continuous Signal Monitoring</strong> - We track funding rounds, capacity expansions, team scaling announcements, and operational pressure indicators to identify companies before they begin actively searching for staffing partners.</span></li>
+              <li className="flex gap-2"><span className="text-cyan-500 shrink-0">2.</span><span><strong className="text-white">Strict Decision-Maker Qualification</strong> - Every contact is verified for executive authority, budget availability, and a historical track record of engaging external agencies.</span></li>
+              <li className="flex gap-2"><span className="text-cyan-500 shrink-0">3.</span><span><strong className="text-white">Timed Introductions</strong> - We facilitate introductions at the exact moment when urgency and authority align inside a target organisation, positioning your agency as the timely partner rather than another cold recruiter.</span></li>
             </ul>
             <p>
               We operate on a strict exclusivity model: one agency per vertical. When you secure your territory, it is yours.
@@ -66,6 +100,32 @@ const About = () => {
             <Link to="/" className="text-sm text-cyan-400 hover:text-cyan-300 transition-colors">
               ← Back to homepage
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ABOUT THE AUTHOR */}
+      <section className="py-16 md:py-24 px-4 md:px-6 border-t border-white/5">
+        <div className="max-w-3xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold mb-8">About the Author</h2>
+          <div className="flex items-start gap-4 md:gap-6">
+            <div className="w-14 h-14 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-lg font-bold shrink-0">
+              TS
+            </div>
+            <div>
+              <p className="text-lg font-semibold text-white">Tushar Srivastava</p>
+              <p className="text-sm text-gray-400">Founder - Develop and Transform</p>
+              <div className="flex gap-4 mt-2">
+                <a href="https://www.linkedin.com/in/b2bTushar" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-500 hover:text-cyan-400 transition-colors">LinkedIn</a>
+                <a href="https://twitter.com/b2bTushar" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-500 hover:text-cyan-400 transition-colors">@b2bTushar</a>
+                <a href="https://www.youtube.com/@b2bTushar" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-500 hover:text-red-400 transition-colors">YouTube</a>
+              </div>
+              <p className="text-sm text-gray-400 mt-3 leading-relaxed">
+                Tushar Srivastava is the founder of Develop and Transform, a market access agency for staffing firms.
+                He built the signal-monitoring and introduction system that powers the agency's exclusive-per-vertical
+                model, helping staffing agencies access verified decision-makers at the exact moment of hiring pressure activation.
+              </p>
+            </div>
           </div>
         </div>
       </section>
