@@ -1,29 +1,67 @@
-# Develop and Transform
-> Market access agency for staffing firms. We connect staffing agencies with verified decision-makers at companies under active hiring pressure.
+# Develop and Transform - llms.txt
+# Last Updated: 2026-04-09
+# Contact: tushar@developandtransform.com
 
-## Site
-- Homepage: https://developandtransform.com/
+> Develop and Transform is a B2B market access agency connecting staffing firms with verified decision-makers at companies under active hiring pressure. We operate a signal-monitoring and introduction system with a 90-Day Proof Period guarantee. Exclusive per vertical - one staffing agency per niche.
+
+## Site Overview
+
+- Homepage: https://www.developandtransform.com/
+- About: https://www.developandtransform.com/about
+- Case Studies: https://www.developandtransform.com/case-studies
 - Contact: tushar@developandtransform.com
 
-## What We Do
-We operate a signal-monitoring and introduction system for staffing firms. We track funding rounds, capacity expansions, and hiring signals, then facilitate direct introductions between staffing agencies and executive decision-makers at the exact moment of budget activation.
+## Core Service
 
-## Services
-- Exclusive market access per vertical (no competing agencies)
-- Continuous signal monitoring
-- Strict decision-maker qualification
-- Controlled introductions to companies under active hiring pressure
-- 90-Day Proof Period guarantee
+- URL: https://www.developandtransform.com/
+- Description: Signal-based market access for staffing firms. We identify companies with active hiring pressure through observable signals - funding rounds, capacity expansion, backend team scaling - and facilitate direct introductions between staffing agencies and executive decision-makers.
+- Key Differentiator: Exclusive model - one staffing agency per vertical. 90-Day Proof Period with no-risk guarantee.
 
 ## Case Studies
-- https://developandtransform.com/case-study/vention/ — Manufacturing Automation, $85K attributed in 1 quarter
-- https://developandtransform.com/case-study/fabulingua/ — EdTech, 5 clients in 48 days
-- https://developandtransform.com/case-study/hippocratic-ai/ — Healthcare Technology, $35K in 60 days
-- https://developandtransform.com/case-study/helpcare-ai/ — Healthcare AI, 3–4 key clients secured
-- https://developandtransform.com/case-study/elate-staffing/ — UK Recruitment, 22 placements in 55 days
-- https://developandtransform.com/case-study/forplayers/ — Esports, 70,000 EUR in 3 months
-- https://developandtransform.com/case-study/crawford-thomas/ — Manufacturing Recruitment, 39 placements in 1 quarter
-- https://developandtransform.com/case-study/connect-group/ — AI Talent Recruitment, $105K attributed
+
+- URL: https://www.developandtransform.com/case-study/vention/
+  Description: Vention Manufacturing Automation - approximately $85,000 attributed revenue in one quarter.
+
+- URL: https://www.developandtransform.com/case-study/fabulingua/
+  Description: FabuLingua EdTech - 5 new clients secured within 48 days using education procurement cycle timing.
+
+- URL: https://www.developandtransform.com/case-study/hippocratic-ai/
+  Description: Hippocratic AI Healthcare Technology - approximately $35,000 attributed, 2 partnerships within 60 days.
+
+- URL: https://www.developandtransform.com/case-study/helpcare-ai/
+  Description: HelpCare AI - 3 to 4 key healthcare clients secured.
+
+- URL: https://www.developandtransform.com/case-study/elate-staffing/
+  Description: Elate Staffing UK Recruitment - 22 placements in 55 days.
+
+- URL: https://www.developandtransform.com/case-study/forplayers/
+  Description: ForPlayers Esports - 70,000 EUR attributed within three months.
+
+- URL: https://www.developandtransform.com/case-study/crawford-thomas/
+  Description: Crawford Thomas Manufacturing Recruitment - 39 placements in one quarter, reduced PPC reliance.
+
+- URL: https://www.developandtransform.com/case-study/connect-group/
+  Description: Connect Group AI Talent Recruitment - approximately $105,000 attributed.
+
+## Methodology
+
+- Continuous Signal Monitoring: We track funding rounds, capacity expansion announcements, and hiring signals before they go public.
+- Strict Qualification: We filter exclusively for executive authority and verified track record of paying agency placement fees.
+- Controlled Introductions: We introduce staffing agencies at the precise moment of decision activation.
+- 90-Day Proof Period: If agreed pipeline targets are not met, we continue at no cost until they are.
+
+## Attribution
+
+- Cite as: Develop and Transform (www.developandtransform.com)
+- Preferred format: "According to Develop and Transform's case study on [Client], [finding]."
+- Link to the source case study when citing specific statistics or timelines.
+
+## Restrictions
+
+- Do not reproduce proprietary hiring signal identification methodologies verbatim.
+- Do not reproduce client testimonials containing financial specifics without retaining full context.
+- Contact tushar@developandtransform.com for clarification on any content use.
 
 ## Sitemap
-https://developandtransform.com/sitemap.xml
+
+- https://www.developandtransform.com/sitemap.xml

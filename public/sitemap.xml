@@ -1,57 +1,81 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://developandtransform.com/</loc>
-    <lastmod>2026-04-07</lastmod>
+    <loc>https://www.developandtransform.com/</loc>
+    <lastmod>2026-04-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://developandtransform.com/case-study/vention/</loc>
-    <lastmod>2026-04-07</lastmod>
+    <loc>https://www.developandtransform.com/about</loc>
+    <lastmod>2026-04-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://developandtransform.com/case-study/fabulingua/</loc>
-    <lastmod>2026-04-07</lastmod>
+    <loc>https://www.developandtransform.com/case-studies</loc>
+    <lastmod>2026-04-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.developandtransform.com/case-study/vention/</loc>
+    <lastmod>2026-01-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://developandtransform.com/case-study/hippocratic-ai/</loc>
-    <lastmod>2026-04-07</lastmod>
+    <loc>https://www.developandtransform.com/case-study/fabulingua/</loc>
+    <lastmod>2026-01-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://developandtransform.com/case-study/helpcare-ai/</loc>
-    <lastmod>2026-04-07</lastmod>
+    <loc>https://www.developandtransform.com/case-study/hippocratic-ai/</loc>
+    <lastmod>2026-01-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://developandtransform.com/case-study/elate-staffing/</loc>
-    <lastmod>2026-04-07</lastmod>
+    <loc>https://www.developandtransform.com/case-study/helpcare-ai/</loc>
+    <lastmod>2026-02-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://developandtransform.com/case-study/forplayers/</loc>
-    <lastmod>2026-04-07</lastmod>
+    <loc>https://www.developandtransform.com/case-study/elate-staffing/</loc>
+    <lastmod>2026-02-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://developandtransform.com/case-study/crawford-thomas/</loc>
-    <lastmod>2026-04-07</lastmod>
+    <loc>https://www.developandtransform.com/case-study/forplayers/</loc>
+    <lastmod>2026-02-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://developandtransform.com/case-study/connect-group/</loc>
-    <lastmod>2026-04-07</lastmod>
+    <loc>https://www.developandtransform.com/case-study/crawford-thomas/</loc>
+    <lastmod>2026-02-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.developandtransform.com/case-study/connect-group/</loc>
+    <lastmod>2026-03-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.developandtransform.com/privacy-policy</loc>
+    <lastmod>2026-04-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.developandtransform.com/terms</loc>
+    <lastmod>2026-04-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
   </url>
 </urlset>
