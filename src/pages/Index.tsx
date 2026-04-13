@@ -545,7 +545,7 @@ const Index = () => {
                   <span className="block text-cyan-400 mt-1">(before anyone else)</span>
                 </h2>
                 <p className="text-sm md:text-base text-gray-400 leading-relaxed">
-                  Watch how our signal-monitoring infrastructure identifies companies with activated budgets and urgent hiring needs — weeks before they appear on any job board or public channel.
+                  Watch how our signal-monitoring infrastructure identifies companies with activated budgets and urgent hiring needs..
                 </p>
                 <a
                   href={ctaLink}
