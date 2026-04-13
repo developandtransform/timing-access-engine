@@ -533,6 +533,49 @@ const Index = () => {
         </div>
       </section>
 
+      {/* HOW WE FIND BUYERS — VIDEO SECTION */}
+      <section className="py-16 md:py-24 px-4 md:px-6 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-cyan-950/10 via-black to-cyan-950/10" />
+        <div className="relative max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+            <FadeIn>
+              <div className="space-y-4 md:space-y-6">
+                <h2 className="text-2xl md:text-4xl font-bold leading-tight">
+                  How We Find Ready-to-Buy B2B Buyers
+                  <span className="block text-cyan-400 mt-1">(before anyone else)</span>
+                </h2>
+                <p className="text-sm md:text-base text-gray-400 leading-relaxed">
+                  Watch how our signal-monitoring infrastructure identifies companies with activated budgets and urgent hiring needs — weeks before they appear on any job board or public channel.
+                </p>
+                <a
+                  href={ctaLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shiny-cta-link inline-block"
+                >
+                  <span>Request Access</span>
+                </a>
+              </div>
+            </FadeIn>
+            <FadeIn delay={200}>
+              <div className="relative group">
+                <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500/20 via-cyan-400/10 to-cyan-500/20 rounded-2xl blur-lg opacity-60 group-hover:opacity-100 transition-opacity duration-500 animate-glow-border" />
+                <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-black aspect-video">
+                  <iframe
+                    src="https://www.youtube.com/embed/cJuQjsXPJPg?rel=0"
+                    title="How We Find Ready-to-Buy B2B Buyers"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="w-full h-full absolute inset-0"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </FadeIn>
+          </div>
+        </div>
+      </section>
+
       {/* GUARANTEE */}
       <section className="py-16 md:py-24 px-4 md:px-6 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-cyan-950/10 via-black to-cyan-950/10" />
