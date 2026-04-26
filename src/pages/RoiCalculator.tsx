@@ -101,18 +101,17 @@ const RoiCalculator = () => {
 
   const [avgDealSize, setAvgDealSize] = useState<number>(15000);
   const [conversionRate, setConversionRate] = useState<number>(15); // %
-  const [successFee, setSuccessFee] = useState<number>(15); // %
+  const [successFee, setSuccessFee] = useState<number>(12); // %
 
   const [presentationMode, setPresentationMode] = useState(false);
 
   /* ---------- Derived calculations (real-time) ---------- */
 
-  const investment = useMemo(() => {
+  const offeredFeeCost = useMemo(() => {
     if (paymentType === "one-time") return offeredFee;
     // Retainer charged across the timeline window
     const months = Math.max(0, timelineMonths);
     const perYear = FREQ_PER_YEAR[retainerFreq];
-    // payments per month = perYear / 12
     const payments = (perYear / 12) * months;
     return offeredFee * payments;
   }, [paymentType, offeredFee, retainerFreq, timelineMonths]);
@@ -127,45 +126,48 @@ const RoiCalculator = () => {
     [expectedDeals, avgDealSize]
   );
 
+  const successFeeCost = useMemo(
+    () => expectedRevenue * (successFee / 100),
+    [expectedRevenue, successFee]
+  );
+
+  const totalClientCost = useMemo(
+    () => offeredFeeCost + successFeeCost,
+    [offeredFeeCost, successFeeCost]
+  );
+
   const roiMultiple = useMemo(
-    () => (investment > 0 ? expectedRevenue / investment : 0),
-    [investment, expectedRevenue]
+    () => (totalClientCost > 0 ? expectedRevenue / totalClientCost : 0),
+    [totalClientCost, expectedRevenue]
   );
 
   const roiPercent = useMemo(
-    () => (investment > 0 ? ((expectedRevenue - investment) / investment) * 100 : 0),
-    [investment, expectedRevenue]
+    () => (totalClientCost > 0 ? ((expectedRevenue - totalClientCost) / totalClientCost) * 100 : 0),
+    [totalClientCost, expectedRevenue]
   );
 
-  const breakEvenDeals = useMemo(
-    () => (avgDealSize > 0 ? investment / avgDealSize : 0),
-    [investment, avgDealSize]
-  );
+  // Break-even accounts for success fee draining each deal's contribution.
+  const breakEvenDeals = useMemo(() => {
+    const contributionPerDeal = avgDealSize * (1 - successFee / 100);
+    if (contributionPerDeal <= 0) return Infinity;
+    return offeredFeeCost / contributionPerDeal;
+  }, [offeredFeeCost, avgDealSize, successFee]);
 
   const breakEvenConversion = useMemo(
     () => (introductions > 0 ? (breakEvenDeals / introductions) * 100 : 0),
     [breakEvenDeals, introductions]
   );
 
-  const revenuePerDealToUs = useMemo(
-    () => avgDealSize * (successFee / 100),
-    [avgDealSize, successFee]
-  );
-
-  const totalSuccessFeeRevenue = useMemo(
-    () => expectedDeals * revenuePerDealToUs,
-    [expectedDeals, revenuePerDealToUs]
-  );
-
   /* ---------- Animated outputs ---------- */
   const aRoiMultiple = useCountUp(isFinite(roiMultiple) ? roiMultiple : 0);
   const aRoiPercent = useCountUp(isFinite(roiPercent) ? roiPercent : 0);
   const aRevenue = useCountUp(isFinite(expectedRevenue) ? expectedRevenue : 0);
-  const aInvestment = useCountUp(isFinite(investment) ? investment : 0);
+  const aOfferedFeeCost = useCountUp(isFinite(offeredFeeCost) ? offeredFeeCost : 0);
+  const aSuccessFeeCost = useCountUp(isFinite(successFeeCost) ? successFeeCost : 0);
+  const aTotalClientCost = useCountUp(isFinite(totalClientCost) ? totalClientCost : 0);
   const aDeals = useCountUp(isFinite(expectedDeals) ? expectedDeals : 0);
   const aBeDeals = useCountUp(isFinite(breakEvenDeals) ? breakEvenDeals : 0);
   const aBeConv = useCountUp(isFinite(breakEvenConversion) ? breakEvenConversion : 0);
-  const aSuccessFeeRevenue = useCountUp(isFinite(totalSuccessFeeRevenue) ? totalSuccessFeeRevenue : 0);
 
   const reset = () => {
     setOfferedFee(10000);
@@ -175,7 +177,7 @@ const RoiCalculator = () => {
     setTimelineMonths(3);
     setAvgDealSize(15000);
     setConversionRate(15);
-    setSuccessFee(15);
+    setSuccessFee(12);
   };
 
   /* ---------- Case Studies (proof) ---------- */
@@ -504,12 +506,15 @@ const RoiCalculator = () => {
                 {/* Secondary metrics */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
                   <Metric
-                    label="Expected Revenue"
+                    label="Expected Revenue Generated"
                     value={formatUSD(aRevenue)}
                     accent
                     big
                   />
-                  <Metric label="Investment" value={formatUSD(aInvestment)} />
+                  <Metric
+                    label="Total Client Cost"
+                    value={formatUSD(aTotalClientCost)}
+                  />
                   <Metric
                     label="Expected Deals Closed"
                     value={formatNumber(aDeals, aDeals < 10 ? 1 : 0)}
@@ -517,49 +522,60 @@ const RoiCalculator = () => {
                   <Metric
                     label="Per Deal Cost"
                     value={
-                      aDeals > 0 ? formatUSD(aInvestment / aDeals) : "—"
+                      aDeals > 0 ? formatUSD(aTotalClientCost / aDeals) : "—"
                     }
                     subtle
                   />
                 </div>
 
+                {/* Cost breakdown — shows success fee as part of client cost */}
+                <div className="mt-4 p-4 md:p-5 rounded-xl border border-white/10 bg-white/[0.02]">
+                  <div className="text-[11px] uppercase tracking-wider text-gray-400 mb-3">
+                    Cost Breakdown
+                  </div>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-400">Offered Fee</span>
+                      <span className="text-white tabular-nums">{formatUSD(aOfferedFeeCost)}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-400">
+                        Success Fee Cost <span className="text-gray-500">({successFee}% of revenue)</span>
+                      </span>
+                      <span className="text-white tabular-nums">{formatUSD(aSuccessFeeCost)}</span>
+                    </div>
+                    <div className="h-px bg-white/10 my-2" />
+                    <div className="flex items-center justify-between">
+                      <span className="text-cyan-300 font-medium">Total Client Cost</span>
+                      <span className="text-cyan-200 font-semibold tabular-nums">
+                        {formatUSD(aTotalClientCost)}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
                 {/* Break-even */}
-                <div className="mt-6 p-4 md:p-5 rounded-xl border border-cyan-500/20 bg-cyan-500/5">
+                <div className="mt-4 p-4 md:p-5 rounded-xl border border-cyan-500/20 bg-cyan-500/5">
                   <div className="text-xs uppercase tracking-wider text-cyan-300 mb-3 flex items-center gap-2">
                     <Target className="w-3.5 h-3.5" /> Break-Even Analysis
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <div className="text-2xl md:text-3xl font-semibold tabular-nums">
-                        {formatNumber(aBeDeals, aBeDeals < 10 ? 1 : 0)}
+                        {isFinite(aBeDeals) ? formatNumber(aBeDeals, aBeDeals < 10 ? 1 : 0) : "—"}
                       </div>
                       <div className="text-xs text-gray-400 mt-1">
-                        Deals needed to recover investment
+                        Deals needed to recover total cost
                       </div>
                     </div>
                     <div>
                       <div className="text-2xl md:text-3xl font-semibold tabular-nums">
-                        {isFinite(aBeConv) ? formatNumber(aBeConv, 1) : "0"}%
+                        {isFinite(aBeConv) ? formatNumber(aBeConv, 1) : "—"}%
                       </div>
                       <div className="text-xs text-gray-400 mt-1">
                         Break-even conversion rate
                       </div>
                     </div>
-                  </div>
-                </div>
-
-                {/* Your Expected Earnings (Success Fees) — subtle secondary metric */}
-                <div className="mt-4 flex items-center justify-between p-4 rounded-xl border border-white/10 bg-white/[0.02]">
-                  <div>
-                    <div className="text-[11px] uppercase tracking-wider text-gray-400">
-                      Your Expected Earnings (Success Fees)
-                    </div>
-                    <div className="text-[10px] text-gray-500 mt-0.5">
-                      {successFee}% × {formatNumber(aDeals, aDeals < 10 ? 1 : 0)} deals × {formatUSD(avgDealSize)}
-                    </div>
-                  </div>
-                  <div className="text-lg md:text-xl font-semibold text-cyan-200 tabular-nums">
-                    {formatUSD(aSuccessFeeRevenue)}
                   </div>
                 </div>
 
