@@ -101,6 +101,7 @@ const RoiCalculator = () => {
 
   const [avgDealSize, setAvgDealSize] = useState<number>(15000);
   const [conversionRate, setConversionRate] = useState<number>(15); // %
+  const [successFee, setSuccessFee] = useState<number>(15); // %
 
   const [presentationMode, setPresentationMode] = useState(false);
 
@@ -146,6 +147,16 @@ const RoiCalculator = () => {
     [breakEvenDeals, introductions]
   );
 
+  const revenuePerDealToUs = useMemo(
+    () => avgDealSize * (successFee / 100),
+    [avgDealSize, successFee]
+  );
+
+  const totalSuccessFeeRevenue = useMemo(
+    () => expectedDeals * revenuePerDealToUs,
+    [expectedDeals, revenuePerDealToUs]
+  );
+
   /* ---------- Animated outputs ---------- */
   const aRoiMultiple = useCountUp(isFinite(roiMultiple) ? roiMultiple : 0);
   const aRoiPercent = useCountUp(isFinite(roiPercent) ? roiPercent : 0);
@@ -154,6 +165,7 @@ const RoiCalculator = () => {
   const aDeals = useCountUp(isFinite(expectedDeals) ? expectedDeals : 0);
   const aBeDeals = useCountUp(isFinite(breakEvenDeals) ? breakEvenDeals : 0);
   const aBeConv = useCountUp(isFinite(breakEvenConversion) ? breakEvenConversion : 0);
+  const aSuccessFeeRevenue = useCountUp(isFinite(totalSuccessFeeRevenue) ? totalSuccessFeeRevenue : 0);
 
   const reset = () => {
     setOfferedFee(10000);
@@ -163,6 +175,7 @@ const RoiCalculator = () => {
     setTimelineMonths(3);
     setAvgDealSize(15000);
     setConversionRate(15);
+    setSuccessFee(15);
   };
 
   /* ---------- Case Studies (proof) ---------- */
@@ -401,7 +414,7 @@ const RoiCalculator = () => {
                 </div>
 
                 {/* Conversion */}
-                <div>
+                <div className="mb-7">
                   <div className="flex items-center justify-between mb-2">
                     <label className={labelCls}>
                       <Percent className="inline w-3.5 h-3.5 -mt-0.5 mr-1 text-cyan-400" />
@@ -418,6 +431,33 @@ const RoiCalculator = () => {
                     step={1}
                     onChange={setConversionRate}
                   />
+                </div>
+
+                {/* Success Fee */}
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <label className={labelCls}>
+                      <Percent className="inline w-3.5 h-3.5 -mt-0.5 mr-1 text-cyan-400" />
+                      Success Fee (% of Closed Deal)
+                    </label>
+                    <NumberInput
+                      value={successFee}
+                      min={0}
+                      max={100}
+                      step={1}
+                      onChange={(n) => setSuccessFee(Math.min(100, Math.max(0, n)))}
+                    />
+                  </div>
+                  <RangeSlider
+                    value={successFee}
+                    min={0}
+                    max={100}
+                    step={1}
+                    onChange={setSuccessFee}
+                  />
+                  <p className="text-[11px] text-gray-500 mt-2">
+                    Percentage charged on each successfully closed deal.
+                  </p>
                 </div>
               </section>
             )}
@@ -508,8 +548,23 @@ const RoiCalculator = () => {
                   </div>
                 </div>
 
+                {/* Your Expected Earnings (Success Fees) — subtle secondary metric */}
+                <div className="mt-4 flex items-center justify-between p-4 rounded-xl border border-white/10 bg-white/[0.02]">
+                  <div>
+                    <div className="text-[11px] uppercase tracking-wider text-gray-400">
+                      Your Expected Earnings (Success Fees)
+                    </div>
+                    <div className="text-[10px] text-gray-500 mt-0.5">
+                      {successFee}% × {formatNumber(aDeals, aDeals < 10 ? 1 : 0)} deals × {formatUSD(avgDealSize)}
+                    </div>
+                  </div>
+                  <div className="text-lg md:text-xl font-semibold text-cyan-200 tabular-nums">
+                    {formatUSD(aSuccessFeeRevenue)}
+                  </div>
+                </div>
+
                 <p className="text-xs text-gray-500 mt-6 text-center">
-                  These are projected outcomes based on provided assumptions.
+                  Expected ROI based on current inputs.
                 </p>
 
                 <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">

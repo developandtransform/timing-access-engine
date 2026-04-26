@@ -142,7 +142,7 @@ const Index = () => {
           </button>
           <Link
             to="/roi-calculator"
-            className="hidden sm:inline-flex items-center text-xs md:text-sm border border-cyan-400/40 bg-cyan-500/10 text-cyan-200 px-3 md:px-4 py-2 rounded-lg font-medium hover:bg-cyan-500/20 hover:text-white transition-colors shrink-0"
+            className="hidden sm:inline-flex items-center text-xs md:text-sm border border-white/15 bg-white/[0.03] text-gray-200 px-3 md:px-4 py-2 rounded-lg font-medium hover:border-cyan-400/40 hover:bg-cyan-500/10 hover:text-cyan-100 transition-colors shrink-0"
           >
             ROI Calculator
           </Link>
