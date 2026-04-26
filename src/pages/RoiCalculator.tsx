@@ -177,7 +177,7 @@ const RoiCalculator = () => {
     setTimelineMonths(3);
     setAvgDealSize(15000);
     setConversionRate(15);
-    setSuccessFee(15);
+    setSuccessFee(12);
   };
 
   /* ---------- Case Studies (proof) ---------- */
