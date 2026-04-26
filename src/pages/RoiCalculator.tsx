@@ -147,6 +147,16 @@ const RoiCalculator = () => {
     [breakEvenDeals, introductions]
   );
 
+  const revenuePerDealToUs = useMemo(
+    () => avgDealSize * (successFee / 100),
+    [avgDealSize, successFee]
+  );
+
+  const totalSuccessFeeRevenue = useMemo(
+    () => expectedDeals * revenuePerDealToUs,
+    [expectedDeals, revenuePerDealToUs]
+  );
+
   /* ---------- Animated outputs ---------- */
   const aRoiMultiple = useCountUp(isFinite(roiMultiple) ? roiMultiple : 0);
   const aRoiPercent = useCountUp(isFinite(roiPercent) ? roiPercent : 0);
@@ -155,6 +165,7 @@ const RoiCalculator = () => {
   const aDeals = useCountUp(isFinite(expectedDeals) ? expectedDeals : 0);
   const aBeDeals = useCountUp(isFinite(breakEvenDeals) ? breakEvenDeals : 0);
   const aBeConv = useCountUp(isFinite(breakEvenConversion) ? breakEvenConversion : 0);
+  const aSuccessFeeRevenue = useCountUp(isFinite(totalSuccessFeeRevenue) ? totalSuccessFeeRevenue : 0);
 
   const reset = () => {
     setOfferedFee(10000);
