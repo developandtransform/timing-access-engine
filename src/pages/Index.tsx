@@ -140,6 +140,12 @@ const Index = () => {
               }
             </svg>
           </button>
+          <Link
+            to="/roi-calculator"
+            className="hidden sm:inline-flex items-center text-xs md:text-sm border border-cyan-400/40 bg-cyan-500/10 text-cyan-200 px-3 md:px-4 py-2 rounded-lg font-medium hover:bg-cyan-500/20 hover:text-white transition-colors shrink-0"
+          >
+            ROI Calculator
+          </Link>
           <a href={ctaLink} target="_blank" rel="noopener noreferrer" className="text-xs md:text-sm bg-white text-black px-3 md:px-4 py-2 rounded-lg font-medium hover:bg-gray-200 transition-colors shrink-0">
             Request Access
           </a>
@@ -147,6 +153,7 @@ const Index = () => {
         {mobileMenuOpen && (
           <div className="md:hidden bg-black/95 border-b border-white/10 px-4 py-4 flex flex-col gap-4">
             <Link to="/case-studies" onClick={() => setMobileMenuOpen(false)} className="text-sm text-gray-300 hover:text-white transition-colors py-1">Case Studies</Link>
+            <Link to="/roi-calculator" onClick={() => setMobileMenuOpen(false)} className="text-sm text-cyan-300 hover:text-white transition-colors py-1">ROI Calculator</Link>
             <a href="#how-we-work" onClick={() => setMobileMenuOpen(false)} className="text-sm text-gray-300 hover:text-white transition-colors py-1">How We Work</a>
             <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="text-sm text-gray-300 hover:text-white transition-colors py-1">FAQ</a>
           </div>
