@@ -414,7 +414,7 @@ const RoiCalculator = () => {
                 </div>
 
                 {/* Conversion */}
-                <div>
+                <div className="mb-7">
                   <div className="flex items-center justify-between mb-2">
                     <label className={labelCls}>
                       <Percent className="inline w-3.5 h-3.5 -mt-0.5 mr-1 text-cyan-400" />
@@ -431,6 +431,33 @@ const RoiCalculator = () => {
                     step={1}
                     onChange={setConversionRate}
                   />
+                </div>
+
+                {/* Success Fee */}
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <label className={labelCls}>
+                      <Percent className="inline w-3.5 h-3.5 -mt-0.5 mr-1 text-cyan-400" />
+                      Success Fee (% of Closed Deal)
+                    </label>
+                    <NumberInput
+                      value={successFee}
+                      min={0}
+                      max={100}
+                      step={1}
+                      onChange={(n) => setSuccessFee(Math.min(100, Math.max(0, n)))}
+                    />
+                  </div>
+                  <RangeSlider
+                    value={successFee}
+                    min={0}
+                    max={100}
+                    step={1}
+                    onChange={setSuccessFee}
+                  />
+                  <p className="text-[11px] text-gray-500 mt-2">
+                    Percentage charged on each successfully closed deal.
+                  </p>
                 </div>
               </section>
             )}
