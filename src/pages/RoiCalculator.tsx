@@ -548,8 +548,23 @@ const RoiCalculator = () => {
                   </div>
                 </div>
 
+                {/* Your Expected Earnings (Success Fees) — subtle secondary metric */}
+                <div className="mt-4 flex items-center justify-between p-4 rounded-xl border border-white/10 bg-white/[0.02]">
+                  <div>
+                    <div className="text-[11px] uppercase tracking-wider text-gray-400">
+                      Your Expected Earnings (Success Fees)
+                    </div>
+                    <div className="text-[10px] text-gray-500 mt-0.5">
+                      {successFee}% × {formatNumber(aDeals, aDeals < 10 ? 1 : 0)} deals × {formatUSD(avgDealSize)}
+                    </div>
+                  </div>
+                  <div className="text-lg md:text-xl font-semibold text-cyan-200 tabular-nums">
+                    {formatUSD(aSuccessFeeRevenue)}
+                  </div>
+                </div>
+
                 <p className="text-xs text-gray-500 mt-6 text-center">
-                  These are projected outcomes based on provided assumptions.
+                  Expected ROI based on current inputs.
                 </p>
 
                 <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
