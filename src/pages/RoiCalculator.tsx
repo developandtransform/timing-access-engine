@@ -107,12 +107,11 @@ const RoiCalculator = () => {
 
   /* ---------- Derived calculations (real-time) ---------- */
 
-  const investment = useMemo(() => {
+  const offeredFeeCost = useMemo(() => {
     if (paymentType === "one-time") return offeredFee;
     // Retainer charged across the timeline window
     const months = Math.max(0, timelineMonths);
     const perYear = FREQ_PER_YEAR[retainerFreq];
-    // payments per month = perYear / 12
     const payments = (perYear / 12) * months;
     return offeredFee * payments;
   }, [paymentType, offeredFee, retainerFreq, timelineMonths]);
@@ -127,45 +126,48 @@ const RoiCalculator = () => {
     [expectedDeals, avgDealSize]
   );
 
+  const successFeeCost = useMemo(
+    () => expectedRevenue * (successFee / 100),
+    [expectedRevenue, successFee]
+  );
+
+  const totalClientCost = useMemo(
+    () => offeredFeeCost + successFeeCost,
+    [offeredFeeCost, successFeeCost]
+  );
+
   const roiMultiple = useMemo(
-    () => (investment > 0 ? expectedRevenue / investment : 0),
-    [investment, expectedRevenue]
+    () => (totalClientCost > 0 ? expectedRevenue / totalClientCost : 0),
+    [totalClientCost, expectedRevenue]
   );
 
   const roiPercent = useMemo(
-    () => (investment > 0 ? ((expectedRevenue - investment) / investment) * 100 : 0),
-    [investment, expectedRevenue]
+    () => (totalClientCost > 0 ? ((expectedRevenue - totalClientCost) / totalClientCost) * 100 : 0),
+    [totalClientCost, expectedRevenue]
   );
 
-  const breakEvenDeals = useMemo(
-    () => (avgDealSize > 0 ? investment / avgDealSize : 0),
-    [investment, avgDealSize]
-  );
+  // Break-even accounts for success fee draining each deal's contribution.
+  const breakEvenDeals = useMemo(() => {
+    const contributionPerDeal = avgDealSize * (1 - successFee / 100);
+    if (contributionPerDeal <= 0) return Infinity;
+    return offeredFeeCost / contributionPerDeal;
+  }, [offeredFeeCost, avgDealSize, successFee]);
 
   const breakEvenConversion = useMemo(
     () => (introductions > 0 ? (breakEvenDeals / introductions) * 100 : 0),
     [breakEvenDeals, introductions]
   );
 
-  const revenuePerDealToUs = useMemo(
-    () => avgDealSize * (successFee / 100),
-    [avgDealSize, successFee]
-  );
-
-  const totalSuccessFeeRevenue = useMemo(
-    () => expectedDeals * revenuePerDealToUs,
-    [expectedDeals, revenuePerDealToUs]
-  );
-
   /* ---------- Animated outputs ---------- */
   const aRoiMultiple = useCountUp(isFinite(roiMultiple) ? roiMultiple : 0);
   const aRoiPercent = useCountUp(isFinite(roiPercent) ? roiPercent : 0);
   const aRevenue = useCountUp(isFinite(expectedRevenue) ? expectedRevenue : 0);
-  const aInvestment = useCountUp(isFinite(investment) ? investment : 0);
+  const aOfferedFeeCost = useCountUp(isFinite(offeredFeeCost) ? offeredFeeCost : 0);
+  const aSuccessFeeCost = useCountUp(isFinite(successFeeCost) ? successFeeCost : 0);
+  const aTotalClientCost = useCountUp(isFinite(totalClientCost) ? totalClientCost : 0);
   const aDeals = useCountUp(isFinite(expectedDeals) ? expectedDeals : 0);
   const aBeDeals = useCountUp(isFinite(breakEvenDeals) ? breakEvenDeals : 0);
   const aBeConv = useCountUp(isFinite(breakEvenConversion) ? breakEvenConversion : 0);
-  const aSuccessFeeRevenue = useCountUp(isFinite(totalSuccessFeeRevenue) ? totalSuccessFeeRevenue : 0);
 
   const reset = () => {
     setOfferedFee(10000);
