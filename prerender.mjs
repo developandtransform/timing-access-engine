@@ -7,6 +7,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROUTES = [
   "/",
   "/case-studies",
+  "/roi-calculator/",
   "/case-study/vention/",
   "/case-study/fabulingua/",
   "/case-study/hippocratic-ai/",
@@ -27,6 +28,11 @@ const PAGE_META = {
     title: "Staffing Agency Case Studies | Develop and Transform",
     description:
       "Real results from staffing firms and B2B businesses that used signal-timed market access to reach hiring decision-makers. 8 markets. $360K+ revenue generated.",
+  },
+  "/roi-calculator/": {
+    title: "ROI Calculator | Develop and Transform",
+    description:
+      "Project investment, expected revenue, ROI multiple, and break-even instantly. Built for live sales conversations with staffing and B2B firms.",
   },
   "/case-study/vention/": {
     title: "Vention: $85K Revenue in One Quarter | Develop and Transform",
