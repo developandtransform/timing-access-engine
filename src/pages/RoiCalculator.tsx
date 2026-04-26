@@ -101,6 +101,7 @@ const RoiCalculator = () => {
 
   const [avgDealSize, setAvgDealSize] = useState<number>(15000);
   const [conversionRate, setConversionRate] = useState<number>(15); // %
+  const [successFee, setSuccessFee] = useState<number>(15); // %
 
   const [presentationMode, setPresentationMode] = useState(false);
 
