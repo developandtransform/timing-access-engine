@@ -453,6 +453,14 @@ const RoiCalculator = () => {
                   />
                 </div>
 
+                {/* === GROUP 3: Performance Layer === */}
+                <div className="mb-3 mt-2">
+                  <div className="text-[10px] uppercase tracking-[0.18em] text-cyan-300/70 font-semibold">
+                    Performance Layer
+                  </div>
+                  <div className="mt-2 mb-4 h-px bg-gradient-to-r from-cyan-500/30 via-white/10 to-transparent" />
+                </div>
+
                 {/* Success Fee */}
                 <div>
                   <div className="flex items-center justify-between mb-2">
