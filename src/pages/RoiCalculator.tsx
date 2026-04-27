@@ -561,7 +561,7 @@ const RoiCalculator = () => {
                   </div>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center justify-between">
-                      <span className="text-gray-400">Offered Fee</span>
+                      <span className="text-gray-400">Infrastructure Cost (Total)</span>
                       <span className="text-white tabular-nums">{formatUSD(aOfferedFeeCost)}</span>
                     </div>
                     <div className="flex items-center justify-between">
