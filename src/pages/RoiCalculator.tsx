@@ -273,7 +273,7 @@ const RoiCalculator = () => {
             {!presentationMode && (
               <section className={`${cardCls} p-5 md:p-7 lg:col-span-2`}>
                 <h2 className="text-lg md:text-xl font-semibold mb-5 flex items-center gap-2">
-                  <Target className="w-5 h-5 text-cyan-400" /> Your Assumptions
+                  <Target className="w-5 h-5 text-cyan-400" /> Expected ROI
                 </h2>
 
                 {/* Offered Fee */}
