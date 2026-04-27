@@ -175,7 +175,7 @@ const CaseStudies = () => {
           </FadeIn>
           <FadeIn delay={150}>
             <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-              Staffing Agency Case Studies
+              Case Studies
             </h1>
           </FadeIn>
           <FadeIn delay={300}>
