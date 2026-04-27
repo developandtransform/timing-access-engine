@@ -276,12 +276,19 @@ const RoiCalculator = () => {
                   <Target className="w-5 h-5 text-cyan-400" /> Expected ROI
                 </h2>
 
-                {/* Offered Fee */}
+                {/* === GROUP 1: Infrastructure Cost === */}
+                <div className="mb-3">
+                  <div className="text-[10px] uppercase tracking-[0.18em] text-cyan-300/70 font-semibold">
+                    Infrastructure Cost + Per Introduction
+                  </div>
+                  <div className="mt-2 mb-4 h-px bg-gradient-to-r from-cyan-500/30 via-white/10 to-transparent" />
+                </div>
+
                 <div className="mb-7">
                   <div className="flex items-center justify-between mb-2">
                     <label className={labelCls}>
                       <DollarSign className="inline w-3.5 h-3.5 -mt-0.5 mr-1 text-cyan-400" />
-                      Offered Fee
+                      Infrastructure Cost
                     </label>
                     <NumberInput
                       value={offeredFee}
@@ -299,6 +306,9 @@ const RoiCalculator = () => {
                     step={500}
                     onChange={setOfferedFee}
                   />
+                  <p className="text-[11px] text-gray-500 mt-2">
+                    Base cost for maintaining the system and delivery infrastructure.
+                  </p>
 
                   {/* Payment type toggle */}
                   <div className="mt-4 grid grid-cols-2 gap-2">
@@ -306,7 +316,7 @@ const RoiCalculator = () => {
                       active={paymentType === "retainer"}
                       onClick={() => setPaymentType("retainer")}
                     >
-                      Retainer
+                      Recurring
                     </ToggleChip>
                     <ToggleChip
                       active={paymentType === "one-time"}
@@ -332,6 +342,14 @@ const RoiCalculator = () => {
                       ))}
                     </div>
                   )}
+                </div>
+
+                {/* === GROUP 2: Delivery Volume === */}
+                <div className="mb-3">
+                  <div className="text-[10px] uppercase tracking-[0.18em] text-cyan-300/70 font-semibold">
+                    Delivery Volume
+                  </div>
+                  <div className="mt-2 mb-4 h-px bg-gradient-to-r from-cyan-500/30 via-white/10 to-transparent" />
                 </div>
 
                 {/* Introductions */}
