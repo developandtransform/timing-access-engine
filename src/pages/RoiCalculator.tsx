@@ -593,8 +593,8 @@ const RoiCalculator = () => {
                   <div
                     className={`font-bold tracking-tight bg-gradient-to-b from-white via-white to-cyan-300 bg-clip-text text-transparent tabular-nums ${
                       presentationMode
-                        ? "text-7xl md:text-9xl"
-                        : "text-6xl md:text-8xl"
+                        ? "text-6xl sm:text-7xl md:text-9xl"
+                        : "text-5xl sm:text-6xl md:text-8xl"
                     }`}
                   >
                     {formatNumber(aRoiMultiple, 2)}x
