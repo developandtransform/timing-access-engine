@@ -891,7 +891,7 @@ function NumberInput({
           }
         }}
         onBlur={() => setDraft(value.toString())}
-        className="w-24 sm:w-28 bg-transparent outline-none text-right text-sm text-white tabular-nums"
+        className="w-20 sm:w-28 bg-transparent outline-none text-right text-sm text-white tabular-nums min-w-0"
         min={min}
         max={max}
         step={step}
