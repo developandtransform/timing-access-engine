@@ -218,7 +218,7 @@ const RoiCalculator = () => {
     "bg-gradient-to-b from-white/[0.04] to-white/[0.01] border border-white/10 rounded-2xl backdrop-blur-sm";
 
   return (
-    <div className="min-h-screen bg-black text-white font-sans antialiased">
+    <div className="min-h-screen bg-black text-white font-sans antialiased overflow-x-hidden">
       {/* Header */}
       <header className="sticky top-0 z-40 bg-black/80 backdrop-blur-lg border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-4 flex items-center gap-4">
