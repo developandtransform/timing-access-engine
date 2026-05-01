@@ -76,7 +76,7 @@ function useCountUp(target: number, duration = 700) {
 
 /* ---------- Types ---------- */
 
-type PaymentType = "retainer" | "one-time";
+type PaymentType = "retainer" | "one-time" | "hybrid";
 type RetainerFreq = "monthly" | "quarterly" | "half-yearly" | "yearly";
 
 const FREQ_PER_YEAR: Record<RetainerFreq, number> = {
@@ -84,6 +84,13 @@ const FREQ_PER_YEAR: Record<RetainerFreq, number> = {
   quarterly: 4,
   "half-yearly": 2,
   yearly: 1,
+};
+
+const FREQ_LABEL: Record<RetainerFreq, string> = {
+  monthly: "Monthly",
+  quarterly: "Quarterly",
+  "half-yearly": "Half-Yearly",
+  yearly: "Yearly",
 };
 
 /* ---------- Page ---------- */
@@ -95,6 +102,11 @@ const RoiCalculator = () => {
   const [offeredFee, setOfferedFee] = useState<number>(10000);
   const [paymentType, setPaymentType] = useState<PaymentType>("retainer");
   const [retainerFreq, setRetainerFreq] = useState<RetainerFreq>("monthly");
+
+  // Hybrid (Infrastructure Fee + Per Introduction Cost)
+  const [infraFee, setInfraFee] = useState<number>(1000);
+  const [infraFreq, setInfraFreq] = useState<RetainerFreq>("monthly");
+  const [perIntroCost, setPerIntroCost] = useState<number>(250);
 
   const [introductions, setIntroductions] = useState<number>(20);
   const [timelineMonths, setTimelineMonths] = useState<number>(3);
@@ -109,12 +121,17 @@ const RoiCalculator = () => {
 
   const offeredFeeCost = useMemo(() => {
     if (paymentType === "one-time") return offeredFee;
+    if (paymentType === "hybrid") {
+      const months = Math.max(0, timelineMonths);
+      const infraPayments = (FREQ_PER_YEAR[infraFreq] / 12) * months;
+      return infraFee * infraPayments + perIntroCost * introductions;
+    }
     // Retainer charged across the timeline window
     const months = Math.max(0, timelineMonths);
     const perYear = FREQ_PER_YEAR[retainerFreq];
     const payments = (perYear / 12) * months;
     return offeredFee * payments;
-  }, [paymentType, offeredFee, retainerFreq, timelineMonths]);
+  }, [paymentType, offeredFee, retainerFreq, timelineMonths, infraFee, infraFreq, perIntroCost, introductions]);
 
   const expectedDeals = useMemo(
     () => introductions * (conversionRate / 100),
@@ -146,12 +163,11 @@ const RoiCalculator = () => {
     [totalClientCost, expectedRevenue]
   );
 
-  // Break-even accounts for success fee draining each deal's contribution.
+  // Break-even uses the full Total Client Cost vs avg deal size.
   const breakEvenDeals = useMemo(() => {
-    const contributionPerDeal = avgDealSize * (1 - successFee / 100);
-    if (contributionPerDeal <= 0) return Infinity;
-    return offeredFeeCost / contributionPerDeal;
-  }, [offeredFeeCost, avgDealSize, successFee]);
+    if (avgDealSize <= 0) return Infinity;
+    return totalClientCost / avgDealSize;
+  }, [totalClientCost, avgDealSize]);
 
   const breakEvenConversion = useMemo(
     () => (introductions > 0 ? (breakEvenDeals / introductions) * 100 : 0),
@@ -173,6 +189,9 @@ const RoiCalculator = () => {
     setOfferedFee(10000);
     setPaymentType("retainer");
     setRetainerFreq("monthly");
+    setInfraFee(1000);
+    setInfraFreq("monthly");
+    setPerIntroCost(250);
     setIntroductions(20);
     setTimelineMonths(3);
     setAvgDealSize(15000);
@@ -199,7 +218,7 @@ const RoiCalculator = () => {
     "bg-gradient-to-b from-white/[0.04] to-white/[0.01] border border-white/10 rounded-2xl backdrop-blur-sm";
 
   return (
-    <div className="min-h-screen bg-black text-white font-sans antialiased">
+    <div className="min-h-screen bg-black text-white font-sans antialiased overflow-x-hidden">
       {/* Header */}
       <header className="sticky top-0 z-40 bg-black/80 backdrop-blur-lg border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-4 flex items-center gap-4">
@@ -276,32 +295,10 @@ const RoiCalculator = () => {
                   <Target className="w-5 h-5 text-cyan-400" /> Expected ROI
                 </h2>
 
-                {/* Offered Fee */}
+                {/* Pricing Model */}
                 <div className="mb-7">
-                  <div className="flex items-center justify-between mb-2">
-                    <label className={labelCls}>
-                      <DollarSign className="inline w-3.5 h-3.5 -mt-0.5 mr-1 text-cyan-400" />
-                      Offered Fee
-                    </label>
-                    <NumberInput
-                      value={offeredFee}
-                      min={0}
-                      max={1_000_000}
-                      step={500}
-                      onChange={setOfferedFee}
-                      prefix="$"
-                    />
-                  </div>
-                  <RangeSlider
-                    value={offeredFee}
-                    min={0}
-                    max={100000}
-                    step={500}
-                    onChange={setOfferedFee}
-                  />
-
-                  {/* Payment type toggle */}
-                  <div className="mt-4 grid grid-cols-2 gap-2">
+                  <label className={`${labelCls} block mb-2`}>Pricing Model</label>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <ToggleChip
                       active={paymentType === "retainer"}
                       onClick={() => setPaymentType("retainer")}
@@ -314,25 +311,129 @@ const RoiCalculator = () => {
                     >
                       One-time
                     </ToggleChip>
+                    <ToggleChip
+                      active={paymentType === "hybrid"}
+                      onClick={() => setPaymentType("hybrid")}
+                    >
+                      Infra + Per Intro
+                    </ToggleChip>
                   </div>
-
-                  {paymentType === "retainer" && (
-                    <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
-                      {(Object.keys(FREQ_PER_YEAR) as RetainerFreq[]).map((f) => (
-                        <ToggleChip
-                          key={f}
-                          small
-                          active={retainerFreq === f}
-                          onClick={() => setRetainerFreq(f)}
-                        >
-                          {f === "half-yearly"
-                            ? "Half-Yearly"
-                            : f.charAt(0).toUpperCase() + f.slice(1)}
-                        </ToggleChip>
-                      ))}
-                    </div>
-                  )}
                 </div>
+
+                {/* Offered Fee (Retainer / One-time) */}
+                {paymentType !== "hybrid" && (
+                  <div className="mb-7">
+                    <div className="flex items-center justify-between mb-2 gap-2 flex-wrap">
+                      <label className={labelCls}>
+                        <DollarSign className="inline w-3.5 h-3.5 -mt-0.5 mr-1 text-cyan-400" />
+                        Offered Fee
+                      </label>
+                      <NumberInput
+                        value={offeredFee}
+                        min={0}
+                        max={1_000_000}
+                        step={500}
+                        onChange={setOfferedFee}
+                        prefix="$"
+                      />
+                    </div>
+                    <RangeSlider
+                      value={offeredFee}
+                      min={0}
+                      max={100000}
+                      step={500}
+                      onChange={setOfferedFee}
+                    />
+
+                    {paymentType === "retainer" && (
+                      <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        {(Object.keys(FREQ_PER_YEAR) as RetainerFreq[]).map((f) => (
+                          <ToggleChip
+                            key={f}
+                            small
+                            active={retainerFreq === f}
+                            onClick={() => setRetainerFreq(f)}
+                          >
+                            {FREQ_LABEL[f]}
+                          </ToggleChip>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Hybrid: Infrastructure Fee + Per Introduction Cost */}
+                {paymentType === "hybrid" && (
+                  <div className="mb-7 space-y-6">
+                    {/* Infrastructure Fee */}
+                    <div>
+                      <div className="flex items-center justify-between mb-2 gap-2 flex-wrap">
+                        <label className={labelCls}>
+                          <DollarSign className="inline w-3.5 h-3.5 -mt-0.5 mr-1 text-cyan-400" />
+                          Infrastructure Fee
+                        </label>
+                        <NumberInput
+                          value={infraFee}
+                          min={0}
+                          max={1_000_000}
+                          step={100}
+                          onChange={setInfraFee}
+                          prefix="$"
+                        />
+                      </div>
+                      <RangeSlider
+                        value={infraFee}
+                        min={0}
+                        max={50000}
+                        step={100}
+                        onChange={setInfraFee}
+                      />
+                      <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        {(Object.keys(FREQ_PER_YEAR) as RetainerFreq[]).map((f) => (
+                          <ToggleChip
+                            key={f}
+                            small
+                            active={infraFreq === f}
+                            onClick={() => setInfraFreq(f)}
+                          >
+                            {FREQ_LABEL[f]}
+                          </ToggleChip>
+                        ))}
+                      </div>
+                      <p className="text-[11px] text-gray-500 mt-2">
+                        Fixed recurring cost billed {FREQ_LABEL[infraFreq].toLowerCase()}.
+                      </p>
+                    </div>
+
+                    {/* Per Introduction Cost */}
+                    <div>
+                      <div className="flex items-center justify-between mb-2 gap-2 flex-wrap">
+                        <label className={labelCls}>
+                          <DollarSign className="inline w-3.5 h-3.5 -mt-0.5 mr-1 text-cyan-400" />
+                          Per Introduction Cost
+                        </label>
+                        <NumberInput
+                          value={perIntroCost}
+                          min={0}
+                          max={100_000}
+                          step={10}
+                          onChange={setPerIntroCost}
+                          prefix="$"
+                        />
+                      </div>
+                      <RangeSlider
+                        value={perIntroCost}
+                        min={0}
+                        max={5000}
+                        step={10}
+                        onChange={setPerIntroCost}
+                      />
+                      <p className="text-[11px] text-gray-500 mt-2">
+                        Variable cost charged for each introduction delivered.
+                      </p>
+                    </div>
+                  </div>
+                )}
 
                 {/* Introductions */}
                 <div className="mb-7">
@@ -492,8 +593,8 @@ const RoiCalculator = () => {
                   <div
                     className={`font-bold tracking-tight bg-gradient-to-b from-white via-white to-cyan-300 bg-clip-text text-transparent tabular-nums ${
                       presentationMode
-                        ? "text-7xl md:text-9xl"
-                        : "text-6xl md:text-8xl"
+                        ? "text-6xl sm:text-7xl md:text-9xl"
+                        : "text-5xl sm:text-6xl md:text-8xl"
                     }`}
                   >
                     {formatNumber(aRoiMultiple, 2)}x
@@ -534,18 +635,39 @@ const RoiCalculator = () => {
                     Cost Breakdown
                   </div>
                   <div className="space-y-2 text-sm">
-                    <div className="flex items-center justify-between">
-                      <span className="text-gray-400">Offered Fee</span>
-                      <span className="text-white tabular-nums">{formatUSD(aOfferedFeeCost)}</span>
-                    </div>
-                    <div className="flex items-center justify-between">
+                    {paymentType === "hybrid" ? (
+                      <>
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="text-gray-400">
+                            Infrastructure Fee <span className="text-gray-500">({FREQ_LABEL[infraFreq]} × {timelineMonths}mo)</span>
+                          </span>
+                          <span className="text-white tabular-nums">
+                            {formatUSD(infraFee * (FREQ_PER_YEAR[infraFreq] / 12) * Math.max(0, timelineMonths))}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="text-gray-400">
+                            Per Introduction <span className="text-gray-500">({formatUSD(perIntroCost)} × {introductions})</span>
+                          </span>
+                          <span className="text-white tabular-nums">
+                            {formatUSD(perIntroCost * introductions)}
+                          </span>
+                        </div>
+                      </>
+                    ) : (
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-gray-400">Offered Fee</span>
+                        <span className="text-white tabular-nums">{formatUSD(aOfferedFeeCost)}</span>
+                      </div>
+                    )}
+                    <div className="flex items-center justify-between gap-3">
                       <span className="text-gray-400">
                         Success Fee Cost <span className="text-gray-500">({successFee}% of revenue)</span>
                       </span>
                       <span className="text-white tabular-nums">{formatUSD(aSuccessFeeCost)}</span>
                     </div>
                     <div className="h-px bg-white/10 my-2" />
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-3">
                       <span className="text-cyan-300 font-medium">Total Client Cost</span>
                       <span className="text-cyan-200 font-semibold tabular-nums">
                         {formatUSD(aTotalClientCost)}
@@ -562,7 +684,7 @@ const RoiCalculator = () => {
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <div className="text-2xl md:text-3xl font-semibold tabular-nums">
-                        {isFinite(aBeDeals) ? formatNumber(aBeDeals, aBeDeals < 10 ? 1 : 0) : "—"}
+                        {isFinite(aBeDeals) ? formatNumber(aBeDeals, aBeDeals < 10 ? 2 : 0) : "—"}
                       </div>
                       <div className="text-xs text-gray-400 mt-1">
                         Deals needed to recover total cost
@@ -570,7 +692,7 @@ const RoiCalculator = () => {
                     </div>
                     <div>
                       <div className="text-2xl md:text-3xl font-semibold tabular-nums">
-                        {isFinite(aBeConv) ? formatNumber(aBeConv, 1) : "—"}%
+                        {isFinite(aBeConv) ? formatNumber(aBeConv, aBeConv < 10 ? 2 : 1) : "—"}%
                       </div>
                       <div className="text-xs text-gray-400 mt-1">
                         Break-even conversion rate
@@ -769,7 +891,7 @@ function NumberInput({
           }
         }}
         onBlur={() => setDraft(value.toString())}
-        className="w-24 sm:w-28 bg-transparent outline-none text-right text-sm text-white tabular-nums"
+        className="w-20 sm:w-28 bg-transparent outline-none text-right text-sm text-white tabular-nums min-w-0"
         min={min}
         max={max}
         step={step}
