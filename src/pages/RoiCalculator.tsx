@@ -163,12 +163,11 @@ const RoiCalculator = () => {
     [totalClientCost, expectedRevenue]
   );
 
-  // Break-even accounts for success fee draining each deal's contribution.
+  // Break-even uses the full Total Client Cost vs avg deal size.
   const breakEvenDeals = useMemo(() => {
-    const contributionPerDeal = avgDealSize * (1 - successFee / 100);
-    if (contributionPerDeal <= 0) return Infinity;
-    return offeredFeeCost / contributionPerDeal;
-  }, [offeredFeeCost, avgDealSize, successFee]);
+    if (avgDealSize <= 0) return Infinity;
+    return totalClientCost / avgDealSize;
+  }, [totalClientCost, avgDealSize]);
 
   const breakEvenConversion = useMemo(
     () => (introductions > 0 ? (breakEvenDeals / introductions) * 100 : 0),
