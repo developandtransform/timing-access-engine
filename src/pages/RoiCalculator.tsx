@@ -76,7 +76,7 @@ function useCountUp(target: number, duration = 700) {
 
 /* ---------- Types ---------- */
 
-type PaymentType = "retainer" | "one-time";
+type PaymentType = "retainer" | "one-time" | "hybrid";
 type RetainerFreq = "monthly" | "quarterly" | "half-yearly" | "yearly";
 
 const FREQ_PER_YEAR: Record<RetainerFreq, number> = {
@@ -84,6 +84,13 @@ const FREQ_PER_YEAR: Record<RetainerFreq, number> = {
   quarterly: 4,
   "half-yearly": 2,
   yearly: 1,
+};
+
+const FREQ_LABEL: Record<RetainerFreq, string> = {
+  monthly: "Monthly",
+  quarterly: "Quarterly",
+  "half-yearly": "Half-Yearly",
+  yearly: "Yearly",
 };
 
 /* ---------- Page ---------- */
