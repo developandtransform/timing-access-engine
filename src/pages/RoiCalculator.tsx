@@ -295,32 +295,10 @@ const RoiCalculator = () => {
                   <Target className="w-5 h-5 text-cyan-400" /> Expected ROI
                 </h2>
 
-                {/* Offered Fee */}
+                {/* Pricing Model */}
                 <div className="mb-7">
-                  <div className="flex items-center justify-between mb-2">
-                    <label className={labelCls}>
-                      <DollarSign className="inline w-3.5 h-3.5 -mt-0.5 mr-1 text-cyan-400" />
-                      Offered Fee
-                    </label>
-                    <NumberInput
-                      value={offeredFee}
-                      min={0}
-                      max={1_000_000}
-                      step={500}
-                      onChange={setOfferedFee}
-                      prefix="$"
-                    />
-                  </div>
-                  <RangeSlider
-                    value={offeredFee}
-                    min={0}
-                    max={100000}
-                    step={500}
-                    onChange={setOfferedFee}
-                  />
-
-                  {/* Payment type toggle */}
-                  <div className="mt-4 grid grid-cols-2 gap-2">
+                  <label className={`${labelCls} block mb-2`}>Pricing Model</label>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <ToggleChip
                       active={paymentType === "retainer"}
                       onClick={() => setPaymentType("retainer")}
@@ -333,25 +311,129 @@ const RoiCalculator = () => {
                     >
                       One-time
                     </ToggleChip>
+                    <ToggleChip
+                      active={paymentType === "hybrid"}
+                      onClick={() => setPaymentType("hybrid")}
+                    >
+                      Infra + Per Intro
+                    </ToggleChip>
                   </div>
-
-                  {paymentType === "retainer" && (
-                    <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
-                      {(Object.keys(FREQ_PER_YEAR) as RetainerFreq[]).map((f) => (
-                        <ToggleChip
-                          key={f}
-                          small
-                          active={retainerFreq === f}
-                          onClick={() => setRetainerFreq(f)}
-                        >
-                          {f === "half-yearly"
-                            ? "Half-Yearly"
-                            : f.charAt(0).toUpperCase() + f.slice(1)}
-                        </ToggleChip>
-                      ))}
-                    </div>
-                  )}
                 </div>
+
+                {/* Offered Fee (Retainer / One-time) */}
+                {paymentType !== "hybrid" && (
+                  <div className="mb-7">
+                    <div className="flex items-center justify-between mb-2 gap-2 flex-wrap">
+                      <label className={labelCls}>
+                        <DollarSign className="inline w-3.5 h-3.5 -mt-0.5 mr-1 text-cyan-400" />
+                        Offered Fee
+                      </label>
+                      <NumberInput
+                        value={offeredFee}
+                        min={0}
+                        max={1_000_000}
+                        step={500}
+                        onChange={setOfferedFee}
+                        prefix="$"
+                      />
+                    </div>
+                    <RangeSlider
+                      value={offeredFee}
+                      min={0}
+                      max={100000}
+                      step={500}
+                      onChange={setOfferedFee}
+                    />
+
+                    {paymentType === "retainer" && (
+                      <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        {(Object.keys(FREQ_PER_YEAR) as RetainerFreq[]).map((f) => (
+                          <ToggleChip
+                            key={f}
+                            small
+                            active={retainerFreq === f}
+                            onClick={() => setRetainerFreq(f)}
+                          >
+                            {FREQ_LABEL[f]}
+                          </ToggleChip>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Hybrid: Infrastructure Fee + Per Introduction Cost */}
+                {paymentType === "hybrid" && (
+                  <div className="mb-7 space-y-6">
+                    {/* Infrastructure Fee */}
+                    <div>
+                      <div className="flex items-center justify-between mb-2 gap-2 flex-wrap">
+                        <label className={labelCls}>
+                          <DollarSign className="inline w-3.5 h-3.5 -mt-0.5 mr-1 text-cyan-400" />
+                          Infrastructure Fee
+                        </label>
+                        <NumberInput
+                          value={infraFee}
+                          min={0}
+                          max={1_000_000}
+                          step={100}
+                          onChange={setInfraFee}
+                          prefix="$"
+                        />
+                      </div>
+                      <RangeSlider
+                        value={infraFee}
+                        min={0}
+                        max={50000}
+                        step={100}
+                        onChange={setInfraFee}
+                      />
+                      <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        {(Object.keys(FREQ_PER_YEAR) as RetainerFreq[]).map((f) => (
+                          <ToggleChip
+                            key={f}
+                            small
+                            active={infraFreq === f}
+                            onClick={() => setInfraFreq(f)}
+                          >
+                            {FREQ_LABEL[f]}
+                          </ToggleChip>
+                        ))}
+                      </div>
+                      <p className="text-[11px] text-gray-500 mt-2">
+                        Fixed recurring cost billed {FREQ_LABEL[infraFreq].toLowerCase()}.
+                      </p>
+                    </div>
+
+                    {/* Per Introduction Cost */}
+                    <div>
+                      <div className="flex items-center justify-between mb-2 gap-2 flex-wrap">
+                        <label className={labelCls}>
+                          <DollarSign className="inline w-3.5 h-3.5 -mt-0.5 mr-1 text-cyan-400" />
+                          Per Introduction Cost
+                        </label>
+                        <NumberInput
+                          value={perIntroCost}
+                          min={0}
+                          max={100_000}
+                          step={10}
+                          onChange={setPerIntroCost}
+                          prefix="$"
+                        />
+                      </div>
+                      <RangeSlider
+                        value={perIntroCost}
+                        min={0}
+                        max={5000}
+                        step={10}
+                        onChange={setPerIntroCost}
+                      />
+                      <p className="text-[11px] text-gray-500 mt-2">
+                        Variable cost charged for each introduction delivered.
+                      </p>
+                    </div>
+                  </div>
+                )}
 
                 {/* Introductions */}
                 <div className="mb-7">
