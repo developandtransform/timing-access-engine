@@ -684,7 +684,7 @@ const RoiCalculator = () => {
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <div className="text-2xl md:text-3xl font-semibold tabular-nums">
-                        {isFinite(aBeDeals) ? formatNumber(aBeDeals, aBeDeals < 10 ? 1 : 0) : "—"}
+                        {isFinite(aBeDeals) ? formatNumber(aBeDeals, aBeDeals < 10 ? 2 : 0) : "—"}
                       </div>
                       <div className="text-xs text-gray-400 mt-1">
                         Deals needed to recover total cost
@@ -692,7 +692,7 @@ const RoiCalculator = () => {
                     </div>
                     <div>
                       <div className="text-2xl md:text-3xl font-semibold tabular-nums">
-                        {isFinite(aBeConv) ? formatNumber(aBeConv, 1) : "—"}%
+                        {isFinite(aBeConv) ? formatNumber(aBeConv, aBeConv < 10 ? 2 : 1) : "—"}%
                       </div>
                       <div className="text-xs text-gray-400 mt-1">
                         Break-even conversion rate
