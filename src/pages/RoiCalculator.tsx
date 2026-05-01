@@ -635,18 +635,39 @@ const RoiCalculator = () => {
                     Cost Breakdown
                   </div>
                   <div className="space-y-2 text-sm">
-                    <div className="flex items-center justify-between">
-                      <span className="text-gray-400">Offered Fee</span>
-                      <span className="text-white tabular-nums">{formatUSD(aOfferedFeeCost)}</span>
-                    </div>
-                    <div className="flex items-center justify-between">
+                    {paymentType === "hybrid" ? (
+                      <>
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="text-gray-400">
+                            Infrastructure Fee <span className="text-gray-500">({FREQ_LABEL[infraFreq]} × {timelineMonths}mo)</span>
+                          </span>
+                          <span className="text-white tabular-nums">
+                            {formatUSD(infraFee * (FREQ_PER_YEAR[infraFreq] / 12) * Math.max(0, timelineMonths))}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="text-gray-400">
+                            Per Introduction <span className="text-gray-500">({formatUSD(perIntroCost)} × {introductions})</span>
+                          </span>
+                          <span className="text-white tabular-nums">
+                            {formatUSD(perIntroCost * introductions)}
+                          </span>
+                        </div>
+                      </>
+                    ) : (
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-gray-400">Offered Fee</span>
+                        <span className="text-white tabular-nums">{formatUSD(aOfferedFeeCost)}</span>
+                      </div>
+                    )}
+                    <div className="flex items-center justify-between gap-3">
                       <span className="text-gray-400">
                         Success Fee Cost <span className="text-gray-500">({successFee}% of revenue)</span>
                       </span>
                       <span className="text-white tabular-nums">{formatUSD(aSuccessFeeCost)}</span>
                     </div>
                     <div className="h-px bg-white/10 my-2" />
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-3">
                       <span className="text-cyan-300 font-medium">Total Client Cost</span>
                       <span className="text-cyan-200 font-semibold tabular-nums">
                         {formatUSD(aTotalClientCost)}
