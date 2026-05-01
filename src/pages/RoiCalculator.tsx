@@ -103,6 +103,11 @@ const RoiCalculator = () => {
   const [paymentType, setPaymentType] = useState<PaymentType>("retainer");
   const [retainerFreq, setRetainerFreq] = useState<RetainerFreq>("monthly");
 
+  // Hybrid (Infrastructure Fee + Per Introduction Cost)
+  const [infraFee, setInfraFee] = useState<number>(1000);
+  const [infraFreq, setInfraFreq] = useState<RetainerFreq>("monthly");
+  const [perIntroCost, setPerIntroCost] = useState<number>(250);
+
   const [introductions, setIntroductions] = useState<number>(20);
   const [timelineMonths, setTimelineMonths] = useState<number>(3);
 
@@ -116,12 +121,17 @@ const RoiCalculator = () => {
 
   const offeredFeeCost = useMemo(() => {
     if (paymentType === "one-time") return offeredFee;
+    if (paymentType === "hybrid") {
+      const months = Math.max(0, timelineMonths);
+      const infraPayments = (FREQ_PER_YEAR[infraFreq] / 12) * months;
+      return infraFee * infraPayments + perIntroCost * introductions;
+    }
     // Retainer charged across the timeline window
     const months = Math.max(0, timelineMonths);
     const perYear = FREQ_PER_YEAR[retainerFreq];
     const payments = (perYear / 12) * months;
     return offeredFee * payments;
-  }, [paymentType, offeredFee, retainerFreq, timelineMonths]);
+  }, [paymentType, offeredFee, retainerFreq, timelineMonths, infraFee, infraFreq, perIntroCost, introductions]);
 
   const expectedDeals = useMemo(
     () => introductions * (conversionRate / 100),
