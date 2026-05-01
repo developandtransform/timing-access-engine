@@ -189,6 +189,9 @@ const RoiCalculator = () => {
     setOfferedFee(10000);
     setPaymentType("retainer");
     setRetainerFreq("monthly");
+    setInfraFee(1000);
+    setInfraFreq("monthly");
+    setPerIntroCost(250);
     setIntroductions(20);
     setTimelineMonths(3);
     setAvgDealSize(15000);
