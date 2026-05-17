@@ -648,7 +648,7 @@ const RoiCalculator = () => {
                 {/* Secondary metrics */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
                   <Metric
-                    label="Expected Revenue Generated"
+                    label="Expected Revenue (LTV)"
                     value={formatUSD(aRevenue)}
                     accent
                     big
