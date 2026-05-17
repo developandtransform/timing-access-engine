@@ -112,6 +112,7 @@ const RoiCalculator = () => {
   const [timelineMonths, setTimelineMonths] = useState<number>(3);
 
   const [avgDealSize, setAvgDealSize] = useState<number>(15000);
+  const [avgLTV, setAvgLTV] = useState<number>(45000);
   const [conversionRate, setConversionRate] = useState<number>(15); // %
   const [successFee, setSuccessFee] = useState<number>(12); // %
 
@@ -138,14 +139,22 @@ const RoiCalculator = () => {
     [introductions, conversionRate]
   );
 
-  const expectedRevenue = useMemo(
+  // Revenue from initial closed deals (used for success fee basis)
+  const closedDealRevenue = useMemo(
     () => expectedDeals * avgDealSize,
     [expectedDeals, avgDealSize]
   );
 
+  // Expected revenue uses LTV (full client lifetime value)
+  const expectedRevenue = useMemo(
+    () => expectedDeals * avgLTV,
+    [expectedDeals, avgLTV]
+  );
+
+  // Success fee is charged on closed-deal value, not on LTV
   const successFeeCost = useMemo(
-    () => expectedRevenue * (successFee / 100),
-    [expectedRevenue, successFee]
+    () => closedDealRevenue * (successFee / 100),
+    [closedDealRevenue, successFee]
   );
 
   const totalClientCost = useMemo(
@@ -163,11 +172,11 @@ const RoiCalculator = () => {
     [totalClientCost, expectedRevenue]
   );
 
-  // Break-even uses the full Total Client Cost vs avg deal size.
+  // Break-even uses LTV (revenue recovery per closed deal over its lifetime).
   const breakEvenDeals = useMemo(() => {
-    if (avgDealSize <= 0) return Infinity;
-    return totalClientCost / avgDealSize;
-  }, [totalClientCost, avgDealSize]);
+    if (avgLTV <= 0) return Infinity;
+    return totalClientCost / avgLTV;
+  }, [totalClientCost, avgLTV]);
 
   const breakEvenConversion = useMemo(
     () => (introductions > 0 ? (breakEvenDeals / introductions) * 100 : 0),
@@ -195,6 +204,7 @@ const RoiCalculator = () => {
     setIntroductions(20);
     setTimelineMonths(3);
     setAvgDealSize(15000);
+    setAvgLTV(45000);
     setConversionRate(15);
     setSuccessFee(12);
   };
@@ -514,6 +524,37 @@ const RoiCalculator = () => {
                     step={500}
                     onChange={setAvgDealSize}
                   />
+                  <p className="text-[11px] text-gray-500 mt-2">
+                    Initial contract value. Used to calculate the success fee.
+                  </p>
+                </div>
+
+                {/* Average LTV */}
+                <div className="mb-7">
+                  <div className="flex items-center justify-between mb-2">
+                    <label className={labelCls}>
+                      <DollarSign className="inline w-3.5 h-3.5 -mt-0.5 mr-1 text-cyan-400" />
+                      Average LTV
+                    </label>
+                    <NumberInput
+                      value={avgLTV}
+                      min={0}
+                      max={10_000_000}
+                      step={500}
+                      onChange={setAvgLTV}
+                      prefix="$"
+                    />
+                  </div>
+                  <RangeSlider
+                    value={avgLTV}
+                    min={0}
+                    max={500000}
+                    step={500}
+                    onChange={setAvgLTV}
+                  />
+                  <p className="text-[11px] text-gray-500 mt-2">
+                    Total lifetime value per client. ROI and break-even are based on LTV.
+                  </p>
                 </div>
 
                 {/* Conversion */}
@@ -607,7 +648,7 @@ const RoiCalculator = () => {
                 {/* Secondary metrics */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
                   <Metric
-                    label="Expected Revenue Generated"
+                    label="Expected Revenue (LTV)"
                     value={formatUSD(aRevenue)}
                     accent
                     big
@@ -662,7 +703,7 @@ const RoiCalculator = () => {
                     )}
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-gray-400">
-                        Success Fee Cost <span className="text-gray-500">({successFee}% of revenue)</span>
+                        Success Fee Cost <span className="text-gray-500">({successFee}% of closed-deal value)</span>
                       </span>
                       <span className="text-white tabular-nums">{formatUSD(aSuccessFeeCost)}</span>
                     </div>
