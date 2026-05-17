@@ -703,7 +703,7 @@ const RoiCalculator = () => {
                     )}
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-gray-400">
-                        Success Fee Cost <span className="text-gray-500">({successFee}% of revenue)</span>
+                        Success Fee Cost <span className="text-gray-500">({successFee}% of closed-deal value)</span>
                       </span>
                       <span className="text-white tabular-nums">{formatUSD(aSuccessFeeCost)}</span>
                     </div>
