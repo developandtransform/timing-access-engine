@@ -204,6 +204,7 @@ const RoiCalculator = () => {
     setIntroductions(20);
     setTimelineMonths(3);
     setAvgDealSize(15000);
+    setAvgLTV(45000);
     setConversionRate(15);
     setSuccessFee(12);
   };
