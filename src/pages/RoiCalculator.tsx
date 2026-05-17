@@ -172,11 +172,11 @@ const RoiCalculator = () => {
     [totalClientCost, expectedRevenue]
   );
 
-  // Break-even uses the full Total Client Cost vs avg deal size.
+  // Break-even uses LTV (revenue recovery per closed deal over its lifetime).
   const breakEvenDeals = useMemo(() => {
-    if (avgDealSize <= 0) return Infinity;
-    return totalClientCost / avgDealSize;
-  }, [totalClientCost, avgDealSize]);
+    if (avgLTV <= 0) return Infinity;
+    return totalClientCost / avgLTV;
+  }, [totalClientCost, avgLTV]);
 
   const breakEvenConversion = useMemo(
     () => (introductions > 0 ? (breakEvenDeals / introductions) * 100 : 0),
