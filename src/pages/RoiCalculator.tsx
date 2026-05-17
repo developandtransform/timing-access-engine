@@ -112,6 +112,7 @@ const RoiCalculator = () => {
   const [timelineMonths, setTimelineMonths] = useState<number>(3);
 
   const [avgDealSize, setAvgDealSize] = useState<number>(15000);
+  const [avgLTV, setAvgLTV] = useState<number>(45000);
   const [conversionRate, setConversionRate] = useState<number>(15); // %
   const [successFee, setSuccessFee] = useState<number>(12); // %
 
