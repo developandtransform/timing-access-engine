@@ -524,6 +524,37 @@ const RoiCalculator = () => {
                     step={500}
                     onChange={setAvgDealSize}
                   />
+                  <p className="text-[11px] text-gray-500 mt-2">
+                    Initial contract value. Used to calculate the success fee.
+                  </p>
+                </div>
+
+                {/* Average LTV */}
+                <div className="mb-7">
+                  <div className="flex items-center justify-between mb-2">
+                    <label className={labelCls}>
+                      <DollarSign className="inline w-3.5 h-3.5 -mt-0.5 mr-1 text-cyan-400" />
+                      Average LTV
+                    </label>
+                    <NumberInput
+                      value={avgLTV}
+                      min={0}
+                      max={10_000_000}
+                      step={500}
+                      onChange={setAvgLTV}
+                      prefix="$"
+                    />
+                  </div>
+                  <RangeSlider
+                    value={avgLTV}
+                    min={0}
+                    max={500000}
+                    step={500}
+                    onChange={setAvgLTV}
+                  />
+                  <p className="text-[11px] text-gray-500 mt-2">
+                    Total lifetime value per client. ROI and break-even are based on LTV.
+                  </p>
                 </div>
 
                 {/* Conversion */}
