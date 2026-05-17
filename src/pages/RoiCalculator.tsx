@@ -139,14 +139,22 @@ const RoiCalculator = () => {
     [introductions, conversionRate]
   );
 
-  const expectedRevenue = useMemo(
+  // Revenue from initial closed deals (used for success fee basis)
+  const closedDealRevenue = useMemo(
     () => expectedDeals * avgDealSize,
     [expectedDeals, avgDealSize]
   );
 
+  // Expected revenue uses LTV (full client lifetime value)
+  const expectedRevenue = useMemo(
+    () => expectedDeals * avgLTV,
+    [expectedDeals, avgLTV]
+  );
+
+  // Success fee is charged on closed-deal value, not on LTV
   const successFeeCost = useMemo(
-    () => expectedRevenue * (successFee / 100),
-    [expectedRevenue, successFee]
+    () => closedDealRevenue * (successFee / 100),
+    [closedDealRevenue, successFee]
   );
 
   const totalClientCost = useMemo(
